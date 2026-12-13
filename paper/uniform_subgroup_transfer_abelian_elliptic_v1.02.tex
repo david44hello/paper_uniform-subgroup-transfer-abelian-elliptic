@@ -1,0 +1,1096 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,graphicx,capt-of}
+\usepackage[margin=1in]{geometry}
+\raggedbottom
+\renewcommand{\topfraction}{0.95}
+\renewcommand{\bottomfraction}{0.95}
+\renewcommand{\textfraction}{0.05}
+\renewcommand{\floatpagefraction}{0.80}
+\setcounter{topnumber}{4}
+\setcounter{totalnumber}{4}
+\usepackage{tikz}
+\usetikzlibrary{patterns,shapes.geometric,arrows.meta,positioning}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black]{hyperref}
+
+\hypersetup{
+  pdftitle={Uniform Subgroup Transfer for Periods of Abelian Varieties and Elliptic Curves},
+  pdfauthor={Dave Goel}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheoremstyle{breakthm}{8pt}{8pt}{\itshape}{}{\bfseries}{.}{\newline}{}
+\theoremstyle{breakthm}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{question}[theorem]{Open Question}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\DeclareMathOperator{\trdeg}{trdeg}
+\DeclareMathOperator{\rk}{rk}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\SL}{SL}
+\DeclareMathOperator{\GSp}{GSp}
+\DeclareMathOperator{\Gal}{Gal}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Mat}{Mat}
+\DeclareMathOperator{\Lie}{Lie}
+\DeclareMathOperator{\MT}{MT}
+\DeclareMathOperator{\Bl}{Bl}
+\DeclareMathOperator{\pr}{pr}
+\DeclareMathOperator{\id}{id}
+\DeclareMathOperator{\dR}{dR}
+\DeclareMathOperator{\ab}{ab}
+\DeclareMathOperator{\tor}{tor}
+\DeclareMathOperator{\amb}{amb}
+\DeclareMathOperator{\std}{std}
+\DeclareMathOperator{\hol}{hol}
+\DeclareMathOperator{\eff}{eff}
+\DeclareMathOperator{\diff}{diff}
+\DeclareMathOperator{\arith}{arith}
+\DeclareMathOperator{\Zar}{Zar}
+\DeclareMathOperator{\frameop}{frame}
+
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Qbar}{\overline{\mathbb{Q}}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\A}{\mathbb{A}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\Gm}{\mathbb{G}_m}
+\newcommand{\Ga}{\mathbb{G}_a}
+\newcommand{\cbr}{,\allowbreak\,}
+
+\title[Subgroup Transfer for Abelian and Elliptic Periods]{Uniform Subgroup Transfer for Periods\\ of Abelian Varieties and Elliptic Curves}
+\author{Dave Goel}
+\subjclass[2020]{Primary 11J85; Secondary 14D07, 14K05, 14C30}
+\keywords{split $1$-motives, period monodromy, universal vector extensions, smooth-divisor blowups, jet filtrations, Mumford--Tate groups}
+
+\begin{document}
+
+\maketitle
+
+\begin{center}
+\vspace{-1.2\baselineskip}
+\footnotesize First version: December 13, 2026. This version: December 13, 2026.
+\end{center}
+\vspace{0.5\baselineskip}
+
+\begin{abstract}
+We establish a uniform moving-sheet subgroup-inclusion transfer theorem for split one-motives, valid simultaneously over any fixed polarized abelian variety defined over the algebraic numbers and over the varying Legendre elliptic family. Building on the December 2026 period-monodromy and Mumford--Tate preprints of OpenAI, we overcome three obstructions that separate higher-dimensional abelian and varying-modulus problems from the fixed-group exponential case: we present relative first cohomology of points on higher-dimensional abelian schemes via smooth-divisor blowups, control universal-vector-extension path corrections on moving fine sheets through signed binary doubling in a fixed finite atlas, and prove a degree-one affine-linear Levi shear yielding uniform bounded-degree local ideal generation, uniform order-of-contact bounds, and tempered simultaneous active frames across varying arithmetic monodromy groups. This produces a connected complex algebraic subgroup germ inside the period discrepancy locus at the generic point together with a source tangent vector along which the distinguished coordinate varies and whose logarithmic differential lies in the subgroup Lie algebra.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+The December 2026 arithmetic-tensor-geometry framework of OpenAI~\cite{OAI-Mon26,OAI-MT26,OAI-Sch26} introduced a method for transferring arithmetic $2$-adic monodromy into complex transcendence bounds by approximating a generic complex point $x \in W(\C)$ of a smooth affine variety $W/\Qbar$ by analytic fine sheets $S_k$ inside smooth algebraic varieties $Z_k/E_k$ mapping to $W$ and comparing an active jet filtration against a dormant mixed Hodge filtration. Whereas classical mixed-Hodge and motivic Galois theory for $1$-motives~\cite{And92,And04,Ber03} and linear $1$-period theory~\cite{HW22} govern algebraic relations over fixed bases, and functional Ax--Schanuel theorems~\cite{PT16,Gao20,GK24} establish transcendence in differential-algebraic families, transferring arithmetic monodromy to complex subgroup germs at a generic point requires moving-sheet control. In the purely exponential setting of~\cite{OAI-Sch26}, the relevant ambient group is the unipotent-by-torus group $\Gm \ltimes \Ga^r$, the relative cohomology objects $H^1(\Gm, \{1, y_j\})$ already form smooth divisor pairs on curves, the period discrepancy has no second-kind vector-extension corrections, and the moving subgroups $H_k$ are linear extensions defined by multiplicative relations among the units $y_j$.
+
+\begin{figure}[!p]
+\centering
+\resizebox{\textwidth}{!}{\begin{tikzpicture}[
+    >=Latex,
+    font=\small,
+    prior/.style={fill=green!14!teal!12, draw=green!42!black, line width=0.80pt},
+    blocked/.style={fill=red!20, draw=red!52!black, dash dot, line width=0.85pt,
+      postaction={pattern=north west lines, pattern color=red!55!black!72}},
+    newres/.style={fill=green!44!teal!86, draw=green!18!black, line width=1.15pt,
+      postaction={pattern=north east lines, pattern color=green!20!black!26}},
+    newpill/.style={font=\scriptsize\bfseries, text=green!16!black,
+      fill=white, fill opacity=0.96, text opacity=1, inner xsep=3.0pt, inner ysep=1.5pt,
+      rounded corners=2pt, draw=green!22!black!55, very thin},
+    blockpill/.style={font=\scriptsize\bfseries, text=red!55!black,
+      fill=white, fill opacity=0.92, text opacity=1, inner xsep=2.6pt, inner ysep=1.2pt,
+      rounded corners=1.6pt},
+    openbar/.style={fill=black!5, draw=black!48, dashed, line width=0.75pt},
+    gstar/.style={star, star points=5, star point ratio=2.25,
+      fill=green!72!lime!85!black, draw=black, line width=0.80pt, inner sep=2.15pt},
+    gstarhalo/.style={star, star points=5, star point ratio=2.25,
+      fill=white, draw=white, line width=1.6pt, inner sep=2.65pt}
+]
+
+\begin{scope}[shift={(-3.55, 10.95)}]
+  \node[anchor=west, inner sep=0pt, minimum width=0.38cm, minimum height=0.26cm, prior] (sw1) at (0.00, 0.00) {};
+  \node[anchor=west, right=0.10cm of sw1, font=\scriptsize, inner sep=1pt] (leg1) {Prior framework (\cite{OAI-Mon26,OAI-Sch26})};
+
+  \node[anchor=west, right=0.72cm of leg1, inner sep=0pt, minimum width=0.38cm, minimum height=0.26cm, blocked] (sw2) {};
+  \node[anchor=west, right=0.10cm of sw2, font=\scriptsize\bfseries, text=red!55!black, inner sep=1pt] (leg2) {Barrier before this paper};
+
+  \node[anchor=west, right=0.72cm of leg2, inner sep=0pt, minimum width=0.42cm, minimum height=0.26cm, newres] (sw3) {};
+  \node[anchor=west, right=0.10cm of sw3, font=\scriptsize\bfseries, text=green!25!black, inner sep=1pt] (leg3) {NEW (this paper)};
+
+  \node[right=0.80cm of leg3, gstar, inner sep=1.70pt] (sw4) {};
+  \node[anchor=west, right=0.12cm of sw4, font=\scriptsize\bfseries, inner sep=1pt] (leg4) {Unified engine unlocked};
+\end{scope}
+
+\begin{scope}[yshift=5.55cm]
+  \node[anchor=west, font=\bfseries\normalsize] at (-3.65, 4.78)
+    {(A) BEFORE \normalfont\footnotesize (Toric / fixed-group monodromy~\cite{OAI-Mon26,OAI-Sch26}: three obstructions and the open split $1$-motive transfer)};
+
+  \draw[black!55, densely dashed, line width=0.85pt] (4.55, -0.05) -- (4.55, 4.02);
+  \node[anchor=south, font=\scriptsize\bfseries, text=black!75] at (4.55, 4.06) {Toric / fixed-$H$ frontier};
+
+  \node[anchor=east, align=right, font=\footnotesize] at (-0.18, 3.50)
+    {\textbf{1. Relative $H^1(X,\{O,P\})$}\\[-1pt]{\scriptsize Compatible presentation (\cite[\S8.1]{OAI-Mon26})}};
+  \filldraw[prior]   (0.00, 3.16) rectangle (4.55, 3.84);
+  \filldraw[blocked] (4.55, 3.16) rectangle (13.90, 3.84);
+  \node[font=\scriptsize, text=green!28!black] at (2.28, 3.50) {Smooth divisors ($g_X=1$, $\mathbb{G}_m$)};
+  \node[blockpill] at (9.22, 3.50) {BLOCKED ($g_X \ge 2$): $\{O,P\}$ has codimension $g_X \ge 2$};
+
+  \node[anchor=east, align=right, font=\footnotesize] at (-0.18, 2.50)
+    {\textbf{2. Fine-sheet inclusion}\\[-1pt]{\scriptsize $\Phi(S_k) \subset H_{k,\mathbb{C}}$ via gap (\cite[Lem.\,4.1]{OAI-Mon26})}};
+  \filldraw[prior]   (0.00, 2.16) rectangle (4.55, 2.84);
+  \filldraw[blocked] (4.55, 2.16) rectangle (13.90, 2.84);
+  \node[font=\scriptsize, text=green!28!black] at (2.28, 2.50) {Linear toric logs ($K_{\mathbb{G}_m}=0$)};
+  \node[blockpill] at (9.22, 2.50) {BLOCKED: nonlinear UVE error $\kappa_L(P) = L^\natural s(P) \in K_X$};
+
+  \node[anchor=east, align=right, font=\footnotesize] at (-0.18, 1.50)
+    {\textbf{3. Moving subgroups $H_k$}\\[-1pt]{\scriptsize Uniform ideal gen.\ \& contact}};
+  \filldraw[prior]   (0.00, 1.16) rectangle (4.55, 1.84);
+  \filldraw[blocked] (4.55, 1.16) rectangle (13.90, 1.84);
+  \node[font=\scriptsize, text=green!28!black] at (2.28, 1.50) {Moving toric $\mathbb{G}_m \ltimes \mathbb{G}_a^r$};
+  \node[blockpill] at (9.22, 1.50) {BLOCKED ($G$-abelian): moving shift $r_0(k)$ \& ideal gen.};
+
+  \node[anchor=east, align=right, font=\footnotesize] at (-0.18, 0.50)
+    {\textbf{4. Generic germ transfer}\\[-1pt]{\scriptsize Subgroup germ in $\Phi(W, x)$}};
+  \filldraw[prior]   (0.00, 0.16) rectangle (4.55, 0.84);
+  \filldraw[openbar] (4.55, 0.16) rectangle (13.90, 0.84);
+  \node[font=\scriptsize, text=green!28!black] at (2.28, 0.50) {Pure $\mathbb{G}_m^r$ / fixed curve};
+  \node[font=\scriptsize, text=black!72] at (9.22, 0.50) {?\; Open for split $1$-motives (fixed $A/\overline{\mathbb{Q}}$ \& varying $E_\lambda^m$)};
+\end{scope}
+
+\begin{scope}[yshift=0.0cm]
+  \node[anchor=west, font=\bfseries\normalsize] at (-3.65, 4.78)
+    {(B) AFTER \normalfont\footnotesize (This paper: \textcolor{green!25!black}{\bfseries unified moving-sheet engine} covering \textbf{Setting I} [fixed $A/\overline{\mathbb{Q}}$] \& \textbf{Setting II} [varying Legendre $E_\lambda^m$])};
+
+  \draw[black!55, densely dashed, line width=0.85pt] (4.55, -0.05) -- (4.55, 4.02);
+  \draw[green!28!black, line width=1.45pt] (13.90, -0.05) -- (13.90, 4.06);
+  \node[anchor=south, font=\scriptsize\bfseries, text=green!25!black] at (13.90, 4.08) {Full split $1$-motives};
+
+  \node[anchor=east, align=right, font=\footnotesize] at (-0.18, 3.50)
+    {\textbf{1. Relative $H^1(X,\{O,P\})$}\\[-1pt]{\scriptsize Smooth-divisor blowup \& $A_d$}};
+  \filldraw[prior]  (0.00, 3.16) rectangle (4.55, 3.84);
+  \filldraw[newres] (4.55, 3.16) rectangle (13.90, 3.84);
+  \node[font=\scriptsize, text=green!28!black] at (2.28, 3.50) {Smooth divisors ($g_X=1$, $\mathbb{G}_m$)};
+  \node[newpill] at (9.22, 3.50) {\hypersetup{linkcolor=green!16!black}NEW: $\operatorname{Bl}_{\{O,P\}}(\mathcal{X})$ + equal-bdry $B^\vee$ + $A_d$ (\S\ref{sec:blowup})};
+  \node[anchor=west, font=\scriptsize\bfseries, text=green!22!black] at (14.28, 3.50) {Valid $\forall g_X \ge 1$};
+
+  \node[anchor=east, align=right, font=\footnotesize] at (-0.18, 2.50)
+    {\textbf{2. Fine-sheet inclusion}\\[-1pt]{\scriptsize UVE binary-doubling bound}};
+  \filldraw[prior]  (0.00, 2.16) rectangle (4.55, 2.84);
+  \filldraw[newres] (4.55, 2.16) rectangle (13.90, 2.84);
+  \node[font=\scriptsize, text=green!28!black] at (2.28, 2.50) {Linear toric logs ($K_{\mathbb{G}_m}=0$)};
+  \node[newpill] at (9.22, 2.50) {\hypersetup{linkcolor=green!16!black}NEW: $\deg,h(\kappa_L) \le (2+N)^C \Rightarrow \Phi(S_k) \subset H_{k,\mathbb{C}}$ (\S\ref{sec:uve})};
+  \node[anchor=west, font=\scriptsize\bfseries, text=green!22!black] at (14.28, 2.50) {Exact gap kill};
+
+  \node[anchor=east, align=right, font=\footnotesize] at (-0.18, 1.50)
+    {\textbf{3. Moving subgroups $H_k$}\\[-1pt]{\scriptsize Levi shear \& ideal generation}};
+  \filldraw[prior]  (0.00, 1.16) rectangle (4.55, 1.84);
+  \filldraw[newres] (4.55, 1.16) rectangle (13.90, 1.84);
+  \node[font=\scriptsize, text=green!28!black] at (2.28, 1.50) {Moving toric $\mathbb{G}_m \ltimes \mathbb{G}_a^r$};
+  \node[newpill] at (9.22, 1.50) {\hypersetup{linkcolor=green!16!black}NEW: shear $\psi_{r_0} \Rightarrow$ ideal gen.\ ($d \ge d_0$), $q \ge c_0 d^h$ (\S\ref{sec:engine})};
+  \node[anchor=west, font=\scriptsize\bfseries, text=green!22!black] at (14.28, 1.50) {Uniform in $k, r_0$};
+
+  \node[anchor=east, align=right, font=\footnotesize] at (-0.18, 0.50)
+    {\textbf{4. Generic germ transfer}\\[-1pt]{\scriptsize Moving $f$-tangent at $x$}};
+  \filldraw[prior]  (0.00, 0.16) rectangle (4.55, 0.84);
+  \filldraw[newres] (4.55, 0.16) rectangle (13.90, 0.84);
+  \node[font=\scriptsize, text=green!28!black] at (2.28, 0.50) {Pure $\mathbb{G}_m^r$ / fixed curve};
+  \node[newpill] at (9.10, 0.50) {\hypersetup{linkcolor=green!16!black}NEW: $(H^*, 1) \subseteq \Phi(W, x)$,\; $df_x(v) \neq 0$ (Thm.~\ref{thm:transfer})};
+  \node[gstarhalo] at (13.90, 0.50) {};
+  \node[gstar]     at (13.90, 0.50) {};
+  \node[anchor=west, font=\scriptsize\bfseries, text=green!22!black] at (14.28, 0.50) {Settings I \& II};
+\end{scope}
+\end{tikzpicture}}
+\caption{Before-and-after architectural comparison of the moving-sheet period-monodromy transfer mechanism (building on~\cite{OAI-Mon26,OAI-MT26,OAI-Sch26}). Panel~(A) displays the three structural obstructions (rows~1--3) and the resulting open split $1$-motive transfer problem (row~4) separating abelian paths from the purely toric frontier. Panel~(B) displays the unified moving-sheet engine established in Sections~\ref{sec:blowup}--\ref{sec:engine} across both Setting~I (fixed polarized abelian variety $A/\Qbar$) and Setting~II (varying Legendre elliptic power $E_\lambda^m$).}
+\label{fig:before-after}
+
+\vspace{0.45em}
+\captionof{table}{Previous scope of the period-monodromy transfer mechanism versus the unified split $1$-motive engine proved in this paper (matching rows~1--4 of Figure~\ref{fig:before-after}; building on~\cite{OAI-Mon26,OAI-MT26,OAI-Sch26}).}
+\label{tab:before-after}
+\vspace{0.18em}
+\footnotesize
+\renewcommand{\arraystretch}{1.07}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.44\textwidth}@{\hspace{1.4em}}>{\raggedright\arraybackslash}p{0.50\textwidth}@{}}
+\toprule
+\textbf{Before this paper} & \textbf{New result in this paper} \\
+\midrule
+Smooth-divisor relative cohomology in~\cite[\S8.1]{OAI-Mon26} handled curves ($\Gm$ punctured at $\{1, y_j\}$ in~\cite[\S3.3]{OAI-Sch26}) and smooth divisor pairs; points on abelian schemes ($g_X \ge 2$) have codimension $g_X \ge 2$ &
+\textbf{Lemma~\ref{lem:blowup} \& Proposition~\ref{prop:Ad}:} Smooth-divisor blowup $\Bl_{\{O,P\}}(\mathcal{X})$ compatibly presents $H^1(\mathcal{X}/W, \{O,P\})$ in all dimensions $g_X \ge 1$; independent block group $\widetilde{G}$ puts $A_d = \Sym^d(A_1)$ in~\cite[\S8.1]{OAI-Mon26} with nonnegative Hodge indices \\
+\addlinespace[2pt]
+Fine-sheet inclusion in~\cite{OAI-Sch26} treated pure toric relations $\lambda \log y = \theta r_\lambda$ with no abelian second-kind fiber corrections &
+\textbf{Lemmas~\ref{lem:quotients}--\ref{lem:complexity} \& Proposition~\ref{prop:sheet-incl}:} Exact universal-vector-extension path identity $L_{\dR}\ell - P_X n_L = \kappa_L(P) = L^\natural s(P)$ plus signed binary doubling bounds degree and height by $(2+N)^C = k^{o(1)}$ and forces $\Phi(S_k) \subset H_{k,\C}$ \\
+\addlinespace[2pt]
+Moving-subgroup jet-filtration transfer in~\cite[\S\S4--6]{OAI-Sch26} operated inside the toric group $\Gm \ltimes \Ga^r$ with fixed pure block $\Gm$ &
+\textbf{Lemmas~\ref{lem:levi}--\ref{lem:jet-flag} \& Proposition~\ref{prop:mean-order}:} Degree-$1$ Levi shear $\psi_{r_0}$ gives uniform bounded-degree local ideal generation ($d \ge d_0$), shear-invariant $q(H,d) \ge c_0 d^h$, uniform contact $\le C_1 j^{h-1}$, and $h(F'_p)/q \le \frac{3-\eta_0}{\eta_0} d$ on $S_k$ \\
+\addlinespace[2pt]
+Subgroup-germ transfer at the generic point $x$ open for split $1$-motives with abelian paths (fixed $A/\Qbar$ of dimension $g_0 \ge 1$ or varying $E_\lambda^m$) &
+\textbf{Theorem~\ref{thm:transfer} \& Lemma~\ref{lem:contact}(2):} Mean jet-order contradiction forces $(H_{k,\C}, 1) \subseteq Y_p$ on $S_k$; Chevalley $E_0$-constructibility of $\mathcal{C}$ transfers $(H^*, 1) \subseteq \Phi(W, x)$ with $\omega_x(v) \in \Lie(H^*)$ and $df_x(v) \neq 0$ in both Settings~I and~II \\
+\bottomrule
+\end{tabular}
+\end{figure}
+
+Passing from the multiplicative group $\Gm^r$ to a \emph{split $1$-motive} $M = [\Z \oplus \Z^r \to \mathcal{X} \times \Gm^r]$ (motivated by the split semi-abelian and semi-elliptic Schanuel conjectures of Bertolin~\cite{Ber02} and Bertolin--Waldschmidt~\cite{BW25})---either over a fixed polarized abelian variety $A/\Qbar$ of arbitrary dimension $g_0 \ge 1$ (Setting~I) or over a varying Legendre elliptic power $\mathcal{X} = E_\lambda^m \to W$ (Setting~II)---encounters three fundamental structural obstructions:
+\begin{enumerate}
+\item \emph{Higher-dimensional relative cohomology presentations.} The compatibly presented category of~\cite[\S8.1]{OAI-Mon26} permits smooth quasi-projective families and smooth (possibly disconnected) relative divisor pairs $(Y, D)$. While two disjoint sections of an elliptic family already form a smooth divisor, the zero section and a marked section $Z = e(W) \sqcup P(W)$ on an abelian scheme $\mathcal{X} \to W$ of relative dimension $g_X \ge 2$ have codimension $g_X \ge 2$, and the non-abelian polynomial systems $A_d$ must further accommodate comparison and candidate matrices $c(w), \sigma(w)$ that lie outside the Betti monodromy group $M_{\amb}$ even though their ratio $\Phi = c^{-1}\sigma$ lies inside $M_{\amb}$.
+\item \emph{Universal-vector-extension corrections on moving sheets.} On each approximating fine sheet $S_k$, the arithmetic $2$-adic monodromy closure $H_k \subseteq M_{\amb}$ can vary with the scale $k$, imposing integral endomorphism relations $LP = 0$ whose coefficients grow as $k^{o(1)}$. Because second-kind abelian integrals transform by non-trivial algebraic fiber corrections $\kappa_L(P) = L^\natural s(P)$ inside the vector kernel $K_X$ of the universal vector extension $X^\natural \to X$, proving the fine-sheet inclusion $\Phi(S_k) \subset H_{k,\C}$ requires controlling the algebraic degree and logarithmic Weil height of $\kappa_L(P)$ uniformly in $L$ without allowing the complexity to outgrow the fine-sheet gap $\exp(-k^\gamma)$ of~\cite[Lemma~4.1]{OAI-Mon26}.
+\item \emph{Uniformity across varying non-abelian subgroups $H_k$.} Unlike the fixed-group setting or the purely toric group $\Gm \ltimes \Ga^r$ of~\cite[\S\S4--6]{OAI-Sch26}, the connected arithmetic monodromy groups $H_k \subseteq M_{\amb}$ vary with $k$ through both their $G$-stable unipotent radicals $U_{H_k}$ and their non-abelian Levi cocycle shifts $r_0 = (r_{\ab}, r_{\tor})$. Applying the mean jet-order bound~\cite[Proposition~7.1]{OAI-Mon26} on a single fixed spreading of $W$ chosen \emph{before} forming $Z_k/E_k$ demands: (i) uniform bounded-degree local ideal generation $I_d(H_k)\cdot\mathcal{O} = J_{H_k}$ for a single fixed degree $d \ge d_0(G)$ independent of $r_0$ (simultaneously delivering the shear-invariant Hilbert--Samuel lower bound $q(H_k, d) \ge c_0 d^{\dim H_k}$); (ii) a uniform order-of-contact upper bound $\dim_\C \mathcal{O}/(J_H + J_{Y_p} + \mathfrak{m}^j) \le C_1 j^{\dim H - 1}$ and Chevalley constructibility of the algebraic subgroup transfer locus over $E_0$; (iii) a functorial dormant Hodge frame without any Hodge--Tate assumption; and (iv) an $\exp(O(k^\gamma))$-tempered active frame simultaneously adapted to the moving chain $B_0 \subset B_1 \subset U$ on all of $U$.
+\end{enumerate}
+
+The purpose of this paper is to resolve all three obstructions in a single unified engine (given the pinned period-monodromy and Mumford--Tate inputs recorded in Section~\ref{sec:premises}), establishing the uniform moving-sheet subgroup-inclusion transfer theorem (Theorem~\ref{thm:transfer}) simultaneously for Setting~I and Setting~II. Figure~\ref{fig:before-after} and Table~\ref{tab:before-after} (together on page~2) summarize the exact four-part structural advance over the prior fixed-group and purely toric framework.
+
+
+
+\subsection{Main theorem}\label{subsec:main-theorem}
+
+Let $E_0 \subset \C$ be a number field containing $i$, let $W/E_0$ be a smooth, irreducible, affine variety with a complex point $x \in W(\C)$ that is generic over $\Qbar$, and fix a regular coordinate $f \in E_0[W]$ with $f(x) \notin \Qbar$. Throughout this paper we work simultaneously in two geometric settings:
+
+\begin{itemize}
+\item \textbf{Setting~I (Fixed polarized abelian variety over $\Qbar$).} Fix a polarized abelian variety $(A, \psi)$ of dimension $g_0 \ge 1$ over $E_0$ (enlarging $E_0$ finitely to contain the field of definition of $\End_{\Qbar}(A)$, an algebraic basis of $H^1_{\dR}(A)$, Serre's connectedness field for $H_1(A)$~\cite[Proposition~3.2(i)]{Zyw22}, the finite morphisms presenting the subquotient $X$, and the finite universal-extension atlas of Section~\ref{sec:uve}). Put $V_0 := H_1(A, \Q)$ ($\dim_\Q V_0 = 2g_0$), $G := \MT(A) \subseteq \GSp(V_0, \psi)$ with polarization similitude $\mu : G \twoheadrightarrow \Gm$, and let $X$ be an abelian subquotient of $A^m$ of dimension $g_X \ge 0$, realized by Poincar\'e reducibility as a fixed $G$-equivariant direct summand $V := H_1(X, \Q) \subseteq V_0^{\oplus m}$ ($d_V := \dim_\Q V = 2g_X$). On $W$, we are given a section $P : W \to X$ disjoint from the zero section $O$ when $g_X > 0$, and regular units $y_1, \dots, y_r \in \mathcal{O}(W)^\times$ avoiding $1$.
+\item \textbf{Setting~II (Varying Legendre elliptic family).} Let $\lambda : W \to \PP^1 \setminus \{0, 1, \infty\}$ be a nonconstant morphism with distinguished coordinate $f = \lambda$, let $\mathcal{A} = E_\lambda \to W$ be the Legendre elliptic family $y^2 = x(x-1)(x-\lambda)$ ($g_0 = 1$), put $V_0 := H_1(E_{\lambda(x)}, \Q)$ ($\dim_\Q V_0 = 2$), $G := \GL(V_0) \cong \GL_2$ with $\mu := \det : \GL_2 \twoheadrightarrow \Gm$, and let $\mathcal{X} := E_\lambda^m \to W$ ($g_X = m \ge 0$, $V := V_0^{\oplus m}$, $d_V = 2m$). On $W$, we are given sections $P = (P_1, \dots, P_m) : W \to E_\lambda^m$ disjoint from the zero section when $m > 0$, and regular units $y_1, \dots, y_r \in \mathcal{O}(W)^\times$ avoiding $1$.
+\end{itemize}
+
+In both settings, set $d_G := \dim G$ and form the connected split ambient $\Q$-algebraic group
+\[
+M_{\amb} := G \ltimes \bigl(V \oplus \Q(1)^r\bigr),
+\]
+with group law $(a, b_{\ab}, b_{\tor}) \cdot (a', b'_{\ab}, b'_{\tor}) = (aa',\; b_{\ab} + a_V b'_{\ab},\; b_{\tor} + \mu(a) b'_{\tor})$. Near $x$, fix marked Betti homology bases, marked paths from $O$ to $P$ and from $1$ to $y_j$, the Betti-to-de Rham comparison matrix $c(w) = (P_0(w), P_X(w), \theta;\, \ell(w), \log y(w))$ in the universal-vector-extension de Rham frame (Section~\ref{subsec:path-column}), and an algebraic candidate matrix $\sigma(w) = (T(w), T_X(w), t(w);\, Z(w), z(w))$ on $W$ with regular entries in $E_0[W]$ (after a fixed finite enlargement of $E_0$) satisfying $\sigma(x) = c(x)$ (which by $\Qbar$-genericity of $x$ and, in Setting~I, Deligne's theorem on absolute Hodge cycles~\cite[Main Theorem~2.11 and Proposition~2.9]{Del82} automatically forces $P_0(w)^{-1}T(w) \in G(\C)$, $P_X(w)^{-1}T_X(w) = a_V(w)$, and $t(w)/\theta = \mu(P_0(w)^{-1}T(w))$ identically on $W$; see Section~\ref{subsec:ambient}). In Setting~I, $G = \MT(A)$ is always connected and contains the central weight dilation $z_0 = 2I_{V_0}$ even when $A$ has CM ($G$ a torus); degenerate factors ($P \equiv O$ or root-of-unity $y_j$) are omitted before invoking Theorem~\ref{thm:transfer}. Define the local analytic discrepancy map
+\[
+\Phi : (W, x) \longrightarrow (M_{\amb}(\C), 1), \qquad \Phi(w) := c(w)^{-1}\sigma(w),
+\]
+with left-invariant logarithmic differential $\omega := \Phi^{-1} d\Phi$ (a regular algebraic $\Lie(M_{\amb})$-valued $1$-form over $E_0$ on $W$).
+
+\begin{theorem}[Uniform Moving-Sheet Subgroup-Inclusion Transfer]\label{thm:transfer}
+In either Setting~I or Setting~II, for every sufficiently large scale $k$ in the fine-sheet approximation $(Z_k/E_k, S_k)$ of $(W, x, f)$ provided by~\cite[Proposition~2.1, \S\S4.1--4.2]{OAI-Mon26} on a fixed spreading of $W$, let $\Gamma_k$ be the arithmetic $2$-adic monodromy image of $\pi_1^{\arith}(Z_k/E_k)$ on the marked pure and relative lattices. Then:
+\begin{enumerate}
+\item \emph{(Connected rational monodromy and fine-sheet inclusion.)} The Zariski closure of $\Gamma_k$ inside $M_{\amb,\Q_2}$ is connected and equals $H_{k,\Q_2}$ for a connected algebraic $\Q$-subgroup $H_k \subseteq M_{\amb}$ projecting onto $G$. Moreover, for all sufficiently large $k$, the entire fine sheet $S_k$ satisfies
+\[
+\Phi(S_k) \subset H_{k,\C}, \qquad \text{and hence} \qquad \Phi_p(S_k, p) \subseteq (H_{k,\C}, 1) \quad \text{for every } p \in S_k,
+\]
+where $\Phi_p(w) := \Phi(p)^{-1}\Phi(w)$.
+\item \emph{(Subgroup-germ transfer at the generic point.)} There exist a connected complex algebraic subgroup $H^* \subseteq M_{\amb,\C}$ projecting onto $G_\C$ and a tangent vector $v \in T_x W$ such that
+\[
+(H^*, 1) \;\subseteq\; \Phi(W, x), \qquad \omega_x(v) \;\in\; \Lie(H^*), \qquad df_x(v) \;\neq\; 0.
+\]
+\end{enumerate}
+\end{theorem}
+
+\begin{remark}[Boundary case $g_X = r = 0$ versus moving-subgroup transfer]\label{rem:pure-case}
+When $g_X = r = 0$ (no abelian or toric path coordinates), $M_{\amb} = G$ and $H_k = G$ is constant, so Theorem~\ref{thm:transfer} transfers the fixed reductive group germ $(G_\C, 1) \subseteq \Phi(W, x)$ over a positive-dimensional base (unlike the number-field orbit bound~\cite[Theorem~7.3]{OAI-Mon26}, which acts over $\Spec K_0$ with no moving parameter $f$). The genuinely new moving-subgroup engine operates whenever $g_X > 0$ or $r > 0$.
+\end{remark}
+
+\subsection{Three structural pillars, companion context, and organization}\label{subsec:pillars}
+
+Theorem~\ref{thm:transfer} rests on three interlocking mechanisms proved in full generality in Sections~\ref{sec:blowup}--\ref{sec:engine} (given the upstream inputs recorded in Section~\ref{sec:premises}):
+\begin{itemize}
+\item \emph{Pillar 1 (Section~\ref{sec:blowup}): Smooth-divisor blowup presentations and independent block polynomial systems.} When $g_X \ge 2$, blowing up $\mathcal{X} \to W$ along $Z = e(W) \sqcup P(W)$ replaces the codimension-$g_X$ sections by the smooth disconnected exceptional divisor $D = E_0 \sqcup E_P \subset \widetilde{\mathcal{X}}$ and induces a canonical isomorphism $\sigma^* : H^1(\mathcal{X}/W, Z) \xrightarrow{\sim} H^1(\widetilde{\mathcal{X}}/W, D)$ simultaneously in Betti, algebraic de Rham, and $2$-adic \'etale realizations (Lemma~\ref{lem:blowup}). Embedding $M_{\amb}$ into the independent block group $\widetilde{G} = (\GL(V_0) \times \GL(V) \times \Gm) \ltimes (V \oplus \Ga^r)$ then gives unrestricted degree-$\le d$ polynomial systems $A_d = \Sym^d(A_1)$ inside~\cite[\S8.1]{OAI-Mon26} with weights in $[0, 2d]$ and nonnegative Hodge indices in $[0, d]$ (Proposition~\ref{prop:Ad}), so~\cite[Theorem~6.1]{OAI-Mon26} applies directly to $A_d^\vee$ with no additional Tate twist.
+\item \emph{Pillar 2 (Section~\ref{sec:uve}): Universal-vector-extension path identities and signed binary doubling.} Realizing the path column $\ell$ via an algebraic lift $s(P)$ in the universal vector extension $0 \to K_X \to X^\natural \to X \to 0$ and identifying relative homology $H_1(\mathcal{X}, \{O, P\})$ with the $1$-motive $M_P = [\Z \to \mathcal{X}]$ in both mixed Hodge and $2$-adic Kummer realizations, we extract low-height integral endomorphism tests $L \in \End(X)$ with $LP = 0$ and $L_{\dR}\ell - P_X n_L = \kappa_L(P) = L^\natural s(P) \in K_X$ (Lemmas~\ref{lem:integral-tests}--\ref{lem:path-identity}). Computing $L^\natural s(P)$ via signed binary doubling in a fixed finite affine atlas of $X^\natural$ over $E_0$ takes $O(\log(2+N))$ compositions, bounding all polynomial degrees and logarithmic heights by $(2+N)^C = k^{o(1)}$ (Lemma~\ref{lem:complexity}). Combining this subpower complexity with the fine-sheet gap~\cite[Lemma~4.1]{OAI-Mon26} forces $\Phi(S_k) \subset H_{k,\C}$ for all large $k$ (Proposition~\ref{prop:sheet-incl}).
+\item \emph{Pillar 3 (Section~\ref{sec:engine}): Degree-$1$ Levi shear, uniform contact, and moving-sheet mean jet-order bound.} Using the central weight dilation $z_0 = 2I_{V_0} \in Z(G(\Q))$ (with $\mu(z_0) = 4 \neq 2$), every connected subgroup $H \subseteq M_{\amb, F}$ projecting onto $G_F$ splits as a Levi shift of $G_F \ltimes (U_{\ab} \oplus U_{\tor})$ and is conjugated to $G_F \ltimes U_H$ by an invertible degree-$1$ affine-linear shear $\psi_{r_0}$ on $\mathcal{M}_F$ (Lemma~\ref{lem:levi}). This guarantees uniform bounded-degree local ideal generation of $J_H$ by $I_d(H)$ for a single fixed $d \ge d_0(G)$ independent of $r_0$ and simultaneously yields the shear-invariant Hilbert lower bound $q(H, d) \ge c_0 d^h$. Fixed-chart formal power-series inversion and Noetherian stabilization over $E_0[W]$ then yield the uniform contact bound $\dim_\C \mathcal{O}/(J_H + J_{Y_p} + \mathfrak{m}^j) \le C_1 j^{h-1}$ and Chevalley constructibility of the transfer locus $\mathcal{C} \subseteq W$ over $E_0$ (Lemma~\ref{lem:contact}). Enlarging $A_d$ to $U = A_d \oplus A_d^{\mathcal{T}}$ with its algebraic Griffiths-transverse jet filtration $F^\bullet$ (Lemma~\ref{lem:jet-flag}), verifying all hypotheses of~\cite[Proposition~7.1]{OAI-Mon26} in strict quantifier order yields $h(F'_p)/q \le \frac{3-\eta_0}{\eta_0} d$ uniformly on $S_k$ (Proposition~\ref{prop:mean-order}), forcing $(H_{k,\C}, 1) \subseteq Y_p$ on $S_k$ and transferring to $(H^*, 1) \subseteq \Phi(W, x)$ at the generic point $x$ by constructibility.
+\end{itemize}
+
+This article is the foundational engine paper in a four-part series on semi-abelian, semi-elliptic, and modular Schanuel theory. The standalone companion paper~\cite{Goe26A} proves Nesterenko's four-of-five conjecture (and in fact five of six with $\pi$), one-point non-CM modular Schanuel, and transcendence of zeros of Ramanujan's $E_2$ directly inside the fixed five-dimensional group $\GL_2 \ltimes_{\det} \Ga$ without moving subgroups; Theorem~\ref{thm:transfer} supplies the general moving-sheet subgroup transfer for higher-dimensional fixed abelian varieties (Setting~I) and varying Legendre elliptic families (Setting~II). Every proof in the present paper depends on no results from companion papers (relying only on the pinned upstream statements recorded in Section~\ref{sec:premises}).
+
+Section~\ref{sec:premises} records the exact upstream statements imported from~\cite{OAI-Mon26,OAI-MT26,OAI-Sch26}. Section~\ref{sec:blowup} constructs the ambient split groups, smooth-divisor blowup presentations, and polynomial systems $A_d$. Section~\ref{sec:uve} establishes the universal-vector-extension path identities, binary-doubling complexity bound, and fine-sheet inclusion. Section~\ref{sec:engine} develops the degree-$1$ Levi shear, uniform contact and constructibility bounds, transverse jet filtration, and proof of Theorem~\ref{thm:transfer}. Section~\ref{sec:discussion} discusses scope boundaries and two open extensions.
+
+\section{Upstream Period-Monodromy and Mumford--Tate Inputs}\label{sec:premises}
+
+To maintain complete transparency between upstream inputs and the proofs in Sections~\ref{sec:blowup}--\ref{sec:engine}, we record the exact statements imported from the December 2026 OpenAI preprints~\cite{OAI-Mon26,OAI-MT26,OAI-Sch26} (pinned to commit \texttt{0a7d702}). We have verified that the statements and hypotheses below match the released preprints; we take their internal proofs as given. Neither the exponential Schanuel and differential-independence theorems~\cite[Theorems~1.1 and~1.5]{OAI-Sch26} nor the contemporaneous relative-Schanuel preprint~\cite{LLB26} is used in this paper, and neither implies Theorem~\ref{thm:transfer}: the former treats purely multiplicative exponentials without coupling them to abelian varieties or varying elliptic period matrices, while~\cite{LLB26} works over fixed period fields of varieties over $\Qbar$ without constructing blowup presentations, universal-vector-extension binary-doubling bounds, or moving-sheet subgroup-germ transfer across abelian or varying-modulus families. From~\cite{OAI-Sch26} we invoke only the toric smooth-divisor relative cohomology presentation~\cite[\S\S3.1--3.3]{OAI-Sch26} and the jet-filtration and adapted-frame formalism~\cite[\S5.1, \S6.2]{OAI-Sch26}.
+
+\begin{enumerate}
+\item \emph{Sheets, gap, and returns (\cite[Proposition~2.1, \S\S4.1--4.2, Lemmas~4.1 and~4.2]{OAI-Mon26}).} Let $W$ be a smooth irreducible affine variety over a number field $E_0 \subset \C$, $x \in W(\C)$ a generic complex point over $\Qbar$, and $f \in E_0[W]$ a coordinate function with $f(x) \notin \Qbar$ included among the affine coordinates of $W$. There exist fixed constants $0 < \gamma, \alpha_0 < 1$ and scales $k \to \infty$ with smooth geometrically integral varieties $Z_k$ over number fields $E_k \subset \C$ ($[E_k : \Q] \le k^{o(1)}$, $i \in E_k$, $E_0 \subseteq E_k$) carrying a fine sheet $S_k$ (a graph over a polydisk in which $f$ is a submersion and $\sup_{p \in S_k} \|p - x\| = o(e^{-Ck})$ for every fixed $C > 0$) and a coarse sheet joined to $S_k$ by a path converging to $x$ in a common marking, such that:
+\begin{itemize}
+\item \emph{Gap (\cite[Lemma~4.1]{OAI-Mon26}):} For any sequence of polynomial expressions of \emph{low bit size} (subpower degree, subpower logarithmic Weil height over a common number field of subpower degree in a fixed number of variables) in the affine coordinates on $W$, for each sufficiently large $k$ separately, the polynomial either vanishes identically on $S_k$ or has modulus $\ge \exp(-k^\gamma)$ everywhere on $S_k$.
+\item \emph{Returns (\cite[Lemma~4.2]{OAI-Mon26}):} For either fixed choice of lifted sheet and any connected finite \'etale cover of $Z_k/E_k$ of degree $D$ (possibly varying with $k$), there exists one common closed point producing conjugate packets on all lifts of that sheet with height $h_{\mathrm{pkt}}$ and least packet mass $\delta$ satisfying $(1 + h_{\mathrm{pkt}} + \log k)/\delta \le D k^{\alpha_0}$ on the fine sheet.
+\end{itemize}
+
+\item \emph{Compatibly presented systems and transverse flag comparison (\cite[Theorems~5.2 and~5.5, \S5.2b, \S8.1]{OAI-Mon26}).} A \emph{compatibly presented system} on $W$ (\cite[\S8.1]{OAI-Mon26}) is a subquotient of a finite direct sum of tensor products of Tate objects $\Q(-1) = H^1(\Gm)$ (weight $2$) and cohomology of smooth quasi-projective families and smooth (possibly disconnected) relative divisor pairs $(Y, D)$, equipped with compatible Betti mixed Hodge structures, horizontal algebraic de Rham vector bundles with Gauss--Manin connection, and lisse arithmetic $2$-adic sheaves. Any fixed finite collection of compatibly presented systems, Griffiths-transverse flags, and bounded-length measurement lists admits a fixed spreading over $W$ such that for any bounded collection of packets converging uniformly to the marked lift of $x$ with $1 + h_{\mathrm{pkt}} + \log k \le \delta k^\alpha$ ($\alpha_0 < \alpha < 1$, $\max\{\gamma, 7/10, (1+\alpha)/2\} < \beta_- < \beta_+ < 1$), Theorem~5.5 compares flag sizes at a common embedding, with dormant Hodge frames constructed via functorial Deligne splitting (\cite[\S5.2b, p.~31]{OAI-Mon26}).
+
+\item \emph{Actual arithmetic orbit estimate (\cite[Theorem~6.1]{OAI-Mon26}).} Let $U_0$ be a system with Betti lattice $\Lambda$ such that a Tate twist $Y$ of $U_0^\vee$ is compatibly presented in~\cite[\S8.1]{OAI-Mon26} with nonnegative Hodge indices and admits the Hodge case of Theorem~5.5 on a fixed spreading chosen \emph{before} defining the arithmetic monodromy image $\Gamma$. (In particular, as in~\cite[Proof of Theorem~7.3]{OAI-Mon26}, Theorem~6.1 applies to $U_0 = A^\vee$ whenever $Y = A$ is compatibly presented with nonnegative Hodge indices.) Then for any sequence of low-height integral vectors $e \in \Lambda$, the dyadic orbit span $S_2 = \langle \Gamma e \rangle_{\Q_2}$ descends to a rational subspace $B_e$ admitting a low-height basis (numerators and denominators $\le k^{o(1)}$) and satisfies $[S_2 \cap (\Lambda \otimes \Z_2) : \langle \Gamma e \rangle_{\Z_2}] \le k^{o(1)}$.
+
+\item \emph{Mean order bound (\cite[Proposition~7.1]{OAI-Mon26}; cf.~\cite[\S6.1]{OAI-Sch26}).} Fix a compatibly presented system $U$ on $W$ with Griffiths-transverse flag $F^\bullet$ and fixed spreading for Theorem~5.5. Suppose at each scale $k$ we have a low-height $\Gamma_k$-stable chain $B_0 \subset B_1 \subset U_B$ of sub-MHS at all receiving embeddings with saturated lattices, quotient $Q = B_1/B_0$ of rank $q > 0$ and saturated lattice $L_Q$, weights and Hodge indices on $Q$ bounded in absolute value by a nonnegative integer $a^* \ge 0$, an $\exp(-\omega(k))$-close replacement active flag on \emph{all of $U$} admitting a simultaneously adapted frame with the chain whose matrix and inverse have norm $\le \exp(O(k^\gamma))$ ($\gamma < \beta_-$), and a low-height integral row $e \in L_Q^\vee$ killing $(F'_b)^1$ at all receiving embeddings of the packets constructed after the chain and row are fixed, whose $\Gamma_k$-translates have subpower index in $L_Q^\vee \otimes \Z_2$. Then there exist points $b$ in the original packets with $\limsup_{k \to \infty} h(F'_b)/q \le \frac{3 - \eta_0}{2\eta_0}\, a^*$, where $h(F'_b) = \sum_{j \ge 1} \dim_\C (F'_b)^j$ and $\eta_0 = \eta_0(\beta_+) \in (0, 1)$ depends only on $\beta_+$.
+
+\item \emph{Mumford--Tate theorem for abelian varieties and $1$-motives (\cite[Theorems~1.1 and~1.2, Corollary~6.1, \S6.2 p.~19]{OAI-MT26}; building on Jossen's reduction~\cite{Jos14}).} For every finite direct sum $M$ of $1$-motives over any finitely generated subfield $K \subset \C$ and every prime $\ell$, the connected algebraic $\ell$-adic monodromy group coincides with the Mumford--Tate group: $G_\ell(M)^\circ = \MT(M)_{\Q_\ell}$ (via~\cite{OAI-MT26} for abelian varieties and~\cite{Jos14} for the $1$-motive extension). Over a number field, after passing to a single finite extension splitting the lattice and torus and applying Serre's connectedness theorem~\cite[Proposition~3.2(i)]{Zyw22} to the constant abelian quotient, the full Zariski closure of the $\ell$-adic Galois image on the pure factor is connected at every prime.
+\end{enumerate}
+
+\section{Ambient Split Groups, Smooth-Divisor Blowups, and Polynomial Systems}\label{sec:blowup}
+
+\subsection{Ambient split groups, independent block frames, and discrepancy maps}\label{subsec:ambient}
+
+Throughout we work over $\Qbar \subset \C$ and write $\theta := 2\pi i$. In both Settings~I and~II of Section~\ref{subsec:main-theorem}, let $\mathcal{A} \to W$ be the pure abelian scheme of relative dimension $g_0 \ge 1$ ($A \times W$ in Setting~I, $E_\lambda \to W$ in Setting~II), let $\mathcal{X} \to W$ be the abelian scheme of relative dimension $g_X \ge 0$ ($X \times W$ with fixed $G$-equivariant summand realization $\iota_V : V \hookrightarrow V_0^{\oplus m}$, $\pi_V : V_0^{\oplus m} \twoheadrightarrow V$ in Setting~I; $E_\lambda^m \to W$ with $V = V_0^{\oplus m}$ and $\iota_V = \pi_V = \id$ in Setting~II), and put $d_G := \dim G$, $d_V := \dim_\Q V = 2g_X$.
+
+For any $a \in \End(V_0)$, write $a_V := \pi_V \circ a^{\oplus m} \circ \iota_V \in \End(V)$; this depends linearly on $a$ and agrees with the $G$-action on $V$ for $a \in G$. The split ambient connected algebraic $\Q$-group
+\[
+M_{\amb} := G \ltimes \bigl(V \oplus \Q(1)^r\bigr)
+\]
+has multiplication $(a, b_{\ab}, b_{\tor}) \cdot (a', b'_{\ab}, b'_{\tor}) = (aa',\; b_{\ab} + a_V b'_{\ab},\; b_{\tor} + \mu(a) b'_{\tor})$, identity $1 = (I_{V_0}, 0, 0)$, and inverse $(a, b_{\ab}, b_{\tor})^{-1} = (a^{-1}, -a_V^{-1}b_{\ab}, -\mu(a)^{-1}b_{\tor})$. Embed $M_{\amb}$ into the ambient affine space
+\begin{equation}\label{eq:ambient-M}
+\mathcal{M} := \End(V_0) \times \A^1_\mu \times V \times \A^r
+\end{equation}
+with coordinates $(a, m_\mu, b_{\ab}, b_{\tor})$ via $m_\mu = \mu(a)$. Choosing a rational symplectic pair $u_0, v_0 \in V_0$ with $\psi(u_0, v_0) = 1$ in Setting~I (and the standard symplectic basis with $\det$ in Setting~II), the similitude satisfies $\mu(a) = \psi(au_0, av_0)$, a fixed quadratic polynomial in $a$. Hence $M_{\amb}$ is the open locus $\{\det a \neq 0,\; m_\mu \neq 0\}$ inside the closed affine $\Q$-subvariety
+\[
+\overline{M}_{\amb} = \overline{G}^{\mathcal{M}_0} \times V \times \A^r \subset \mathcal{M},
+\]
+where $\overline{G}^{\mathcal{M}_0}$ is the Zariski closure of $\{(a, \mu(a)) : a \in G\}$ in $\mathcal{M}_0 := \End(V_0) \times \A^1_\mu$. By Hilbert's basis theorem, the vanishing ideal $I(\overline{G}^{\mathcal{M}_0}) \subset \Q[a, m_\mu]$ is generated by finitely many fixed polynomials of maximum degree $d_0 = d_0(G) \ge 2$ (with $d_0 = 2$ in Setting~II).
+
+On a simply connected analytic chart near the generic point $x \in W(\C)$, choose marked Betti homology bases and marked paths from $O$ to $P$ and from $1$ to $y_j$ (with logarithms $\log y_j$). In Setting~II on $E_\lambda : y^2 = x(x-1)(x-\lambda)$, we normalize the algebraic de Rham basis symplectically as $\bigl(\frac{1}{2}\frac{dx}{y},\; \frac{1}{2}\frac{x\,dx}{y}\bigr)$ with oriented Betti basis so that Legendre's relation reads $\det P_0(w) = \theta$ identically (the unnormalized pair $(dx/y, x\,dx/y)$ differs by determinant $4$), and take the repeated product basis on $\mathcal{X} = E_\lambda^m$ so that $P_X(w) = P_0(w)^{\oplus m}$ literally. Write $P_0(w)$ for the Betti-to-de Rham comparison matrix on $H_1(\mathcal{A}_w)$, $P_X(w)$ for the induced comparison matrix on $H_1(\mathcal{X}_w)$, and $\ell(w)$ for the marked abelian path column in the universal-vector-extension de Rham frame of Section~\ref{subsec:path-column}. Put
+\[
+c(w) := \bigl(P_0(w),\; P_X(w),\; \theta;\; \ell(w),\; \log y(w)\bigr), \qquad
+\sigma(w) := \bigl(T(w),\; T_X(w),\; t(w);\; Z(w),\; z(w)\bigr),
+\]
+with regular algebraic candidate coordinates $\sigma(w)$ in $E_0[W]$ (enlarging $E_0$ finitely if necessary) satisfying $\sigma(x) = c(x)$.
+
+Because $x \in W(\C)$ is generic over $\Qbar$ and $\sigma(x) = c(x)$, every $\Qbar$-algebraic polynomial identity satisfied by $c(x)$ holds identically for $\sigma(w)$ on $W$. In Setting~I, the finitely many Hodge tensors defining $G = \MT(A)$ are absolute Hodge and descend to $\Qbar$ by Deligne's theorem for abelian varieties~\cite[Main Theorem~2.11 and Proposition~2.9]{Del82}, so their algebraic de Rham realizations cut out the $d_G$-dimensional period torsor $P_0 G \subset \GL(V_0)$ over $\Qbar$; hence the $\Qbar$-Zariski locus of $P_0$ in $\GL(V_0)$ is contained in $P_0 G$. By $\Qbar$-genericity of $x$ and $T(x) = P_0(x)$, this inclusion alone forces $P_0^{-1} T(w) \in G(\C)$ identically on $W$ (without requiring any period-conjecture equality), together with algebraic compatibility of $T_X(w)$ with $T(w)$ under the fixed $E_0$-algebraic summand morphisms presenting $X$ from $A^m$ (hence $T_X(w) = P_X(w) a_V(w)$) and the polarization identity $\Psi_{\dR}(Tv_1, Tv_2) = t\,\psi(v_1, v_2)$ (hence $t(w) = \mu(P_0^{-1}T(w))\theta$). In Setting~II ($G = \GL_2$, $\mathcal{X} = E_\lambda^m$), genericity at $x$ with our normalized product frame forces $P_0(w)^{-1}T(w) \in \GL_2(\C)$, repeated block-diagonal structure $T_X(w) = T(w)^{\oplus m}$ (hence $T_X(w) = P_X(w) a_V(w)$), and the Legendre identity $\det T(w) = t(w)$ (from $\det P_0(x) = \theta = t(x)$ at $x$, hence $t(w) = \det(P_0(w)^{-1}T(w))\theta = \mu(P_0(w)^{-1}T(w))\theta$).
+
+To apply comparison and candidate frames cleanly even when $c(w)$ and $\sigma(w)$ themselves lie outside the Betti group $M_{\amb}$, embed $M_{\amb}$ into the \emph{independent block group}
+\begin{equation}\label{eq:Gtilde}
+\widetilde{G} := \bigl(\GL(V_0) \times \GL(V) \times \Gm\bigr) \ltimes \bigl(V \oplus \Ga^r\bigr)
+\end{equation}
+via $(a, b_{\ab}, b_{\tor}) \mapsto (a, a_V, \mu(a);\, b_{\ab}, b_{\tor})$. Both $c(w)$ and $\sigma(w)$ belong to $\widetilde{G}(\C)$, while their ratio---the local discrepancy map $\Phi : (W, x) \to (M_{\amb}(\C), 1)$---equals
+\begin{equation}\label{eq:Phi}
+\Phi(w) := c(w)^{-1}\sigma(w) = \bigl(P_0(w)^{-1}T(w),\; P_X(w)^{-1}(Z(w) - \ell(w)),\; \theta^{-1}(z(w) - \log y(w))\bigr),
+\end{equation}
+with left logarithmic differential $\omega := \Phi^{-1}d\Phi$ and tangent image $A_p := \omega_p(T_p W) \subseteq \Lie(M_{\amb})_\C$. Shrinking $W$ once over $E_0$ (preserving $x$), we assume throughout that $\det T$, $t$, $y_j$, and $y_j - 1$ are units in $E_0[W]$, the vector bundle $K_X$ is trivialized and the universal-extension lift $s(P)$ is regular on $W$, $\omega$ is a regular algebraic $\Lie(M_{\amb})$-valued $1$-form over $E_0$ of constant rank $r_\omega := \dim A_p$ with a single invertible $r_\omega \times r_\omega$ minor in $E_0[W]$, and $W$ carries \'etale coordinates $\xi = (\xi_1, \dots, \xi_{d_W})$ over $E_0$. For $p \in W(\C)$ near $x$, put $\Phi_p(w) := \Phi(p)^{-1}\Phi(w)$ and $Y_p := \Phi_p(W, p) \subset (\mathcal{M}_\C, 1)$.
+
+\subsection{Smooth-divisor blowup compatible presentation for relative \texorpdfstring{$H^1$}{H1}}\label{subsec:blowup-lemma}
+
+The compatibly presented category of~\cite[\S8.1]{OAI-Mon26} permits smooth quasi-projective families and pairs $(Y, D)$ with $D \subset Y$ a smooth (possibly disconnected) relative divisor. For $g_X = 1$, two disjoint sections already form a smooth divisor; for $g_X \ge 2$, we blow up the two sections.
+
+\begin{lemma}[Smooth-divisor blowup presentation of relative $H^1$]\label{lem:blowup}
+Let $\pi : \mathcal{X} \to W$ be a smooth projective abelian scheme of relative dimension $g_X \ge 1$ over a smooth irreducible quasi-projective base $W$ defined over a number field $E$, and let $P : W \to \mathcal{X}$ be a section disjoint from the zero section $e : W \to \mathcal{X}$ everywhere on $W$. Put $Z := e(W) \sqcup P(W) \subset \mathcal{X}$.
+\begin{enumerate}
+\item For $g_X = 1$, $(\mathcal{X}, Z)$ is already a smooth relative divisor pair over $W$.
+\item For $g_X \ge 2$, let $\sigma_{\Bl} : \widetilde{\mathcal{X}} := \Bl_Z(\mathcal{X}) \to \mathcal{X}$ be the blowup along $Z$, with smooth disconnected exceptional relative divisor $D := \sigma_{\Bl}^{-1}(Z) = E_0 \sqcup E_P \subset \widetilde{\mathcal{X}}$ (where $E_0 = \PP(\mathcal{N}_{e(W)/\mathcal{X}})$ and $E_P = \PP(\mathcal{N}_{P(W)/\mathcal{X}})$ are $\PP^{g_X - 1}$-bundles over $W$) and structure morphism $\widetilde{\pi} = \pi \circ \sigma_{\Bl} : \widetilde{\mathcal{X}} \to W$. Then pullback along $\sigma_{\Bl} : (\widetilde{\mathcal{X}}, D) \to (\mathcal{X}, Z)$ induces a canonical isomorphism
+\[
+\sigma_{\Bl}^* : H^1(\mathcal{X}/W, Z) \xrightarrow{\;\sim\;} H^1(\widetilde{\mathcal{X}}/W, D)
+\]
+simultaneously in Betti cohomology (isomorphism of variations of integral and rational mixed Hodge structures), algebraic de Rham cohomology (strict filtered isomorphism of algebraic vector bundles with flat Gauss--Manin connection on $W/E$), and $2$-adic \'etale cohomology (isomorphism of lisse arithmetic $\Z_2$- and $\Q_2$-sheaves), commuting with all comparison isomorphisms. In particular, $H^1(\mathcal{X}/W, Z)$ is a compatibly presented system in the sense of~\cite[\S8.1]{OAI-Mon26} with weights in $\{0, 1\}$ and Hodge indices in $\{0, 1\}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Part~(1) is immediate. For~(2), since $e(W)$ and $P(W)$ are disjoint smooth closed $W$-subschemes of $\mathcal{X}$ of pure relative codimension $g_X \ge 2$, the blowup $\widetilde{\mathcal{X}} \to W$ is smooth and projective, and $D = E_0 \sqcup E_P$ is a smooth disconnected relative divisor over $W$ whose complex fibers are $E_{0,w} \sqcup E_{P,w} \cong \PP^{g_X - 1}_\C \sqcup \PP^{g_X - 1}_\C$.
+
+On each compact complex fiber $X_w$, the map $\sigma_{\Bl, w} : (\widetilde{X}_w, D_w) \to (X_w, Z_w)$ restricts to a homeomorphism $\widetilde{X}_w \setminus D_w \xrightarrow{\sim} X_w \setminus Z_w$ and collapses $E_{0,w}$ to $e(w)$ and $E_{P,w}$ to $P(w)$. Passing to pointed quotients $\widetilde{X}_w / D_w \to X_w / Z_w$ gives a continuous bijection from a compact space to a Hausdorff space, hence a homeomorphism. Since both $(\widetilde{X}_w, D_w)$ and $(X_w, Z_w)$ are triangulable (hence good pairs), $\sigma_{\Bl, w}^*$ induces an isomorphism $H^k(X_w, Z_w; \Z) \xrightarrow{\sim} H^k(\widetilde{X}_w, D_w; \Z)$ in every degree $k \ge 1$, and in particular for $k = 1$.
+
+Because $\sigma_{\Bl} : (\widetilde{\mathcal{X}}, D) \to (\mathcal{X}, Z)$ is a morphism of smooth proper $W$-pairs over $E$, base change and functoriality of the Betti--de Rham and Artin $2$-adic \'etale comparison isomorphisms transfer this fiberwise isomorphism to an isomorphism of variations of mixed Hodge structures (strict on the Hodge filtration by~\cite[Theorem~2.3.5]{Del71}), filtered algebraic vector bundles with flat Gauss--Manin connection on $W/E$, and lisse arithmetic $\Z_2$- and $\Q_2$-sheaves on $W$, commuting with all comparison isomorphisms.
+
+Finally, since $H^0(Z_w)/H^0(X_w) \cong \Q(0)$ and $H^1(X_w) \to H^1(Z_w) = 0$, the relative exact sequence reduces to
+\[
+0 \longrightarrow \Q(0) \longrightarrow H^1(\mathcal{X}/W, Z) \longrightarrow H^1(\mathcal{X}/W) \longrightarrow 0,
+\]
+where $\Q(0)$ is pure of weight $0$ and Hodge index $0$, while $H^1(\mathcal{X}/W)$ is pure of weight $1$ with Hodge indices $\{0, 1\}$. Strictness of the Hodge filtration places all weights and Hodge indices of $H^1(\mathcal{X}/W, Z)$ in $\{0, 1\}$.
+\end{proof}
+
+\begin{remark}[Duals and effective realizations for~\cite{OAI-Mon26}]\label{rem:duals}
+No duals or positive Tate twists are required inside~\cite[\S8.1]{OAI-Mon26}. Every system entering~\cite[Theorem~5.5, Proposition~7.1]{OAI-Mon26} below is constructed solely from the effective cohomological systems $H^1(\mathcal{A}/W)$, $\Q(-1)$, $H^1(\mathcal{X}/W, Z)$, and $H^1(\Gm{}_{,W}/W, \{1, y_j\})$ via direct sums, tensor products, and compatible subquotients, and therefore has nonnegative weights and Hodge indices. Every application of~\cite[Theorem~6.1]{OAI-Mon26} is to the dual $U_0 = A_d^\vee$ (for $d = 1$ or general $d \ge 1$), whose dual $Y = (A_d^\vee)^\vee = A_d$ already lies in~\cite[\S8.1]{OAI-Mon26} with nonnegative Hodge indices, matching~\cite[Proof of Theorem~7.3]{OAI-Mon26}. Equivalently, if an effective realization inside~\cite[\S8.1]{OAI-Mon26} is preferred for the orbit space itself, for $A_d$ of rank $R$ the determinant $L := \det A_d$ is a Tate line $\Q(-N_d)$ (by the exact sequences, polarization, and symmetric-power determinant formula), so $U_{\eff} := \bigwedge^{R-1} A_d \cong A_d^\vee \otimes L$ is an effective tensor subquotient of $A_d^{\otimes(R-1)}$ whose dual twisted by $L$ is $A_d$; on $e_0 \otimes \ell_L$ (with $\ell_L$ an integral generator of $L$), every $\Gamma$-translate acquires only the $2$-adic unit scalar $\det(g|_{A_d})$, leaving the orbit module, saturation, index, and rational height unchanged.
+\end{remark}
+
+\subsection{Unrestricted polynomial systems \texorpdfstring{$A_d = \Sym^d(A_1)$}{Ad = Sym d(A1)}}\label{subsec:Ad}
+
+Write $V_{\ab}^\vee := H^1(\mathcal{X}/W, \{O, P\})$ when $g_X > 0$ (presented via Lemma~\ref{lem:blowup}) and $V_{\tor, j}^\vee := H^1(\Gm{}_{,W}/W, \{1, y_j\})$ for $1 \le j \le r$ (presented as smooth divisor pairs on $\Gm{}_{,W}$ as in~\cite[\S3.3]{OAI-Sch26}). Each present summand carries a canonical boundary inclusion $\iota : \Q(0) \hookrightarrow V^\vee$. Define the \emph{combined path dual} $B^\vee$ with a single constant coordinate $\mathbf{1} \in \Q(0)$ by:
+\begin{itemize}
+\item if $g_X > 0$ and $r \ge 1$: quotient $V_{\ab}^\vee \oplus \bigoplus_{j=1}^r V_{\tor, j}^\vee$ by the differences $\iota_{\ab}(1) - \iota_{\tor, j}(1)$ ($1 \le j \le r$);
+\item if $g_X > 0$ and $r = 0$: set $B^\vee := V_{\ab}^\vee$;
+\item if $g_X = 0$ and $r \ge 1$: quotient $\bigoplus_{j=1}^r V_{\tor, j}^\vee$ by $\iota_{\tor, j}(1) - \iota_{\tor, 1}(1)$ ($2 \le j \le r$);
+\item if $g_X = 0$ and $r = 0$: set $B^\vee := \Q(0)$.
+\end{itemize}
+In every case $B^\vee$ fits into a compatible exact sequence
+\[
+0 \longrightarrow \Q(0) \longrightarrow B^\vee \longrightarrow H^1(\mathcal{X}/W) \oplus \Q(-1)^{\oplus r} \longrightarrow 0,
+\]
+with distinguished constant basis element $\mathbf{1} \in \Q(0)$ and translation coordinates $(b_{\ab}, b_{\tor})$ chosen as lifts of a basis of $H^1(\mathcal{X}/W) \oplus \Q(-1)^{\oplus r}$ (no canonical splitting is assumed). Form the \emph{degree-$1$ coordinate system} and its symmetric powers
+\begin{equation}\label{eq:Ad-def}
+A_1 := H^1(\mathcal{A}/W)^{\oplus 2g_0} \;\oplus\; \Q(-1) \;\oplus\; B^\vee, \qquad A_d := \Sym^d(A_1) \quad (d \ge 1),
+\end{equation}
+where the $2g_0$ copies of $H^1(\mathcal{A}/W)$ record the $2g_0$ columns of $a \in \End(V_0)$, the Tate line $\Q(-1)$ records the multiplier coordinate $m_\mu$, and $B^\vee$ records $(b_{\ab}, b_{\tor}, \mathbf{1})$, realized as the compatible quotient of $A_1^{\otimes d}$ by permutation differences.
+
+\begin{proposition}[Compatible presentation, independent block action, weights, and lattices on $A_d$]\label{prop:Ad}
+\leavevmode
+\begin{enumerate}
+\item The independent block group $\widetilde{G} = (\GL(V_0) \times \GL(V) \times \Gm) \ltimes (V \oplus \Ga^r)$ acts on $A_1$ by left translation $(\rho(\tilde{g})p)(u) := p(\tilde{g}^{-1}u)$: for $\tilde{g} = (a', a'_V, \lambda';\, b'_{\ab}, b'_{\tor}) \in \widetilde{G}$, the linear coordinate generators transform as
+\[
+a \mapsto (a')^{-1}a, \quad m_\mu \mapsto (\lambda')^{-1}m_\mu, \quad b_{\ab} \mapsto (a'_V)^{-1}(b_{\ab} - b'_{\ab}\mathbf{1}), \quad b_{\tor} \mapsto (\lambda')^{-1}(b_{\tor} - b'_{\tor}\mathbf{1}), \quad \mathbf{1} \mapsto \mathbf{1}.
+\]
+Restricting along $M_{\amb} \hookrightarrow \widetilde{G}$ yields the left-translation action of $M_{\amb}$ on $A_d = \Sym^d(A_1)$, which---upon setting $\mathbf{1} \mapsto 1$---identifies $A_d$ canonically with $\Q[\mathcal{M}]_{\le d}$, the space of unrestricted polynomials of total degree at most $d$ in $(a, m_\mu, b_{\ab}, b_{\tor})$. The blocks of $c(w)$ and $\sigma(w)$ define $\rho(c(w))$ and $\rho(\sigma(w))$ inside $\widetilde{G}(\C)$, with $e_0(\rho(c)^{-1}p) = p(c)$.
+\item Every $A_d$ ($d \ge 1$) is a compatibly presented system in the sense of~\cite[\S8.1]{OAI-Mon26}. Its dual $A_d^\vee$ satisfies the exact hypothesis of~\cite[Theorem~6.1]{OAI-Mon26} with $Y = (A_d^\vee)^\vee = A_d$.
+\item All mixed Hodge weights of $A_d$ lie in $[0, 2d]$ and all Hodge indices of $A_d$ lie in $[0, d]$ (nonnegative and bounded by $a^* := 2d$).
+\item Equipping $H^1(\mathcal{A})$, $\Q(-1)$, and $B^\vee$ with their intrinsic saturated integral Betti lattices (from $H^1(\mathcal{A}, \Z)$, $\Z(-1)$, $H^1(\mathcal{X}, \Z)$, and the saturated relative lattices of $V_{\ab}^\vee, V_{\tor,j}^\vee$ with $\mathbf{1}$ primitive) before forming the monomial quotient lattice $\Lambda_{A_d} = \Sym^d(\Lambda_{A_1}) \subset A_d$ and dual lattice $\Lambda_{A_d}^\vee \subset A_d^\vee$, the full arithmetic $2$-adic monodromy preserves $\Lambda_{A_d} \otimes \Z_2$ directly (with no additional level change), and evaluation at the identity $e_0 : A_d \to \Q$, $p \mapsto p(I_{V_0}, 1, 0, 0)$, is an integral Betti row in $\Lambda_{A_d}^\vee$ whose monomial-basis entries lie in $\{0, 1\}$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) Inverse multiplication in $\widetilde{G}$ acts linearly on $(a, m_\mu, b_{\ab}, b_{\tor}, \mathbf{1})$ by the displayed formulas and fixes $\mathbf{1}$, inducing the symmetric-power representation $\rho$ on $A_d = \Sym^d(A_1)$. Since $c(w)$ and $\sigma(w)$ lie in $\widetilde{G}(\C)$, $\rho(c(w))$ and $\rho(\sigma(w))$ are well-defined without requiring $c(w)$ or $\sigma(w)$ to lie in $M_{\amb}(\C)$, while $\Phi(w) = c(w)^{-1}\sigma(w) \in M_{\amb}(\C)$. Evaluating $(\rho(c)^{-1}p)(u) = p(cu)$ at $u = 1$ yields $e_0(\rho(c)^{-1}p) = p(c)$.
+
+(2) By Lemma~\ref{lem:blowup} and~\cite[\S3.3]{OAI-Sch26}, $H^1(\mathcal{A}/W)$, $\Q(-1)$, $V_{\ab}^\vee$, and $V_{\tor, j}^\vee$ are compatibly presented in~\cite[\S8.1]{OAI-Mon26}. Both the boundary-identification quotient $B^\vee$ and the symmetric quotient $A_d = \Sym^d(A_1)$ are defined by canonical rational maps commuting with all three realizations, placing $A_d$ inside~\cite[\S8.1]{OAI-Mon26}. The~\cite[Theorem~6.1]{OAI-Mon26} condition for $A_d^\vee$ then follows from~(3) and Remark~\ref{rem:duals}.
+
+(3) The summands of $A_1$ have weights and Hodge indices as follows: $H^1(\mathcal{A})$ has weight $1$ and Hodge indices $\{0, 1\}$; $\Q(-1)$ has weight $2$ and Hodge index $\{1\}$; $V_{\ab}^\vee$ has weights $\{0, 1\}$ and Hodge indices $\{0, 1\}$ (Lemma~\ref{lem:blowup}); and $V_{\tor, j}^\vee$ has weights $\{0, 2\}$ and Hodge indices $\{0, 1\}$ (\cite[\S3.1]{OAI-Sch26}). Tensor products, symmetric powers, and strict quotients in the abelian category of mixed Hodge structures~\cite[Theorem~2.3.5]{Del71} add weights and Hodge indices, bounding weights in $[0, 2d]$ and Hodge indices in $[0, d]$.
+
+(4) Because each summand of $A_1$ carries its intrinsic saturated integral Betti lattice ($H^1(\mathcal{A}, \Z)$, $\Z(-1)$, and the saturated relative cohomology lattices forming $B^\vee$; the rational summand maps $\iota_V, \pi_V$ enter only over $\Q$), the full $2$-adic arithmetic monodromy preserves $\Lambda_{A_1} \otimes \Z_2$ and hence $\Lambda_{A_d} \otimes \Z_2$ directly with no level passage. Evaluating any monomial at $(I_{V_0}, 1, 0, 0)$ yields $1$ if it involves only diagonal entries of $a$, $m_\mu$, and $\mathbf{1}$, and $0$ otherwise, so $e_0 \in \Lambda_{A_d}^\vee$ has entries in $\{0, 1\}$.
+\end{proof}
+
+\section{Universal Vector Extensions, Binary Doubling, and Fine-Sheet Inclusion}\label{sec:uve}
+
+The image of a path in an abelian variety determines its holomorphic logarithms modulo periods, whereas second-kind integrals depend on lifting the endpoint to the universal vector extension. In this section we prove that the algebraic fiber correction attached to every low-height integral endomorphism relation on a moving fine sheet has subpower degree and logarithmic height, forcing $\Phi(S_k) \subset H_{k,\C}$ (summarized alongside the smooth-divisor blowup mechanism in Figure~\ref{fig:uve}).
+
+In Setting~I, $\mathcal{X} = X \times W$ is a constant abelian subquotient of $A^m$ over $E_0$; in Setting~II, $\mathcal{X} = E_\lambda^m \to W$ over the Legendre base, and the endomorphisms used below are integral matrices acting on the $m$ elliptic factors. For a product of abelian factors, projecting onto the individual factors identifies the relative extension for the product endpoint with the fiber product of the individual extensions over their common boundary line; zero components are handled by absolute periods, and empty factors ($g_X = 0$ or $r = 0$) are omitted.
+
+\begin{figure}[ht]
+\centering
+\resizebox{\textwidth}{!}{\begin{tikzpicture}[
+    >=Latex,
+    font=\small,
+    gbox/.style={rectangle, rounded corners=3pt, fill=green!14!teal!12, draw=green!32!black,
+      line width=0.95pt, inner sep=4.2pt, font=\scriptsize}
+]
+
+\begin{scope}[shift={(0.0, 0.0)}]
+  \node[anchor=center, font=\bfseries\footnotesize] at (3.70, 7.12)
+    {(a) Smooth-divisor blowup (\S\ref{sec:blowup}, Lem.~\ref{lem:blowup})};
+
+  \draw[fill=blue!6!white, draw=blue!42!black, line width=0.90pt, rounded corners=8pt]
+    (0.05, 4.45) rectangle (7.35, 6.72);
+  \node[anchor=north west, font=\scriptsize\bfseries, text=blue!45!black] at (0.22, 6.60)
+    {$\widetilde{\mathcal{X}} = \operatorname{Bl}_{\{O, P\}}(\mathcal{X}) \to W$ \normalfont($g_X \ge 2$)};
+
+  \draw[fill=green!30!teal!35, draw=green!22!black, line width=0.95pt]
+    (1.95, 5.45) ellipse (1.08 and 0.44);
+  \node[font=\scriptsize\bfseries, text=green!18!black] at (1.95, 5.45) {$E_0 \cong \mathbb{P}^{g_X-1}$};
+
+  \draw[fill=green!30!teal!35, draw=green!22!black, line width=0.95pt]
+    (5.45, 5.45) ellipse (1.08 and 0.44);
+  \node[font=\scriptsize\bfseries, text=green!18!black] at (5.45, 5.45) {$E_P \cong \mathbb{P}^{g_X-1}$};
+
+  \node[font=\scriptsize, text=green!20!black, fill=white, fill opacity=0.94, text opacity=1, inner sep=1.4pt, rounded corners=1.5pt]
+    at (3.70, 4.72) {Smooth relative divisor $D = E_0 \sqcup E_P$};
+
+  \draw[->, thick, black!75] (3.70, 4.40) -- (3.70, 3.55);
+  \node[anchor=west, font=\scriptsize\bfseries, align=left] at (3.86, 3.98)
+    {$\sigma_{\mathrm{Bl}}$: homeom.\ on\\[-1pt]$\widetilde{X}_w/D_w \xrightarrow{\sim} X_w/Z_w$};
+
+  \draw[fill=black!4, draw=black!55, line width=0.90pt, rounded corners=8pt]
+    (0.05, 1.72) rectangle (7.35, 3.50);
+  \node[anchor=north west, font=\scriptsize\bfseries, text=black!80] at (0.22, 3.38)
+    {$\mathcal{X} \to W$ \normalfont($Z = e(W) \sqcup P(W)$, codim $g_X$)};
+
+  \filldraw[fill=black, draw=black] (2.05, 2.28) circle (2.4pt);
+  \node[below=3pt, font=\scriptsize\bfseries] at (2.05, 2.28) {$O = e(w)$};
+  \filldraw[fill=black, draw=black] (5.35, 2.28) circle (2.4pt);
+  \node[below=3pt, font=\scriptsize\bfseries] at (5.35, 2.28) {$P(w)$};
+  \draw[->, thick, green!25!black, densely dashed] (2.20, 2.31) .. controls (3.20, 2.50) and (4.20, 2.50) .. (5.20, 2.31)
+    node[midway, above=1.5pt, font=\scriptsize\bfseries, text=green!20!black] {marked path $\gamma$};
+
+  \node[gbox, text width=6.95cm, align=flush center, anchor=north] at (3.70, 1.48)
+    {$\sigma_{\mathrm{Bl}}^* : H^1(\mathcal{X}/W, Z) \xrightarrow{\;\sim\;} H^1(\widetilde{\mathcal{X}}/W, D)$ \textbf{(strict Betti MHS, dR GM, $2$-adic)}\\[2pt]
+     $\Longrightarrow$ Equal-bdry $B^\vee$ \& $A_d = \operatorname{Sym}^d(A_1)$ effective in \cite[\S8.1]{OAI-Mon26}\\[-1pt]
+     (weights $[0, 2d]$, Hodge indices $[0, d]$; no duals or positive Tate twists)};
+\end{scope}
+
+\begin{scope}[shift={(8.15, 0.0)}]
+  \node[anchor=center, font=\bfseries\footnotesize] at (4.20, 7.12)
+    {(b) UVE path identity \& doubling (\S\ref{sec:uve}, Prop.~\ref{prop:sheet-incl})};
+
+  \draw[fill=blue!5!white, draw=blue!42!black, line width=0.90pt, rounded corners=6pt]
+    (0.05, 3.12) rectangle (8.35, 6.72);
+  \node[anchor=north west, font=\scriptsize\bfseries, text=blue!45!black] at (0.22, 6.60)
+    {Universal vector ext.\ $0 \to K_X \to \mathcal{X}^\natural \xrightarrow{\;\pi^\natural\;} \mathcal{X} \to 0$};
+
+  \draw[red!55!black, line width=1.6pt] (1.70, 3.30) -- (1.70, 5.82);
+  \node[anchor=east, font=\scriptsize\bfseries, text=red!55!black, align=right] at (1.55, 5.45)
+    {Vector\\[-1pt]fiber $K_X$};
+
+  \draw[black!35, densely dashed, line width=0.80pt] (5.85, 3.30) -- (5.85, 5.82);
+
+  \filldraw[fill=white, draw=black, line width=1.0pt] (1.70, 3.58) circle (2.6pt);
+  \node[anchor=east, font=\scriptsize\bfseries] at (1.56, 3.58) {$0^\natural$};
+
+  \filldraw[fill=green!55!teal!88, draw=black, line width=0.8pt] (5.85, 4.72) circle (2.8pt);
+  \node[anchor=west, font=\scriptsize\bfseries, text=green!18!black, align=left] at (5.98, 4.72)
+    {$s(P) =$\\[-1pt]$\exp^\natural(\ell)$};
+
+  \draw[->, thick, green!25!black] (1.83, 3.63) .. controls (3.45, 3.88) and (4.70, 4.26) .. (5.73, 4.66)
+    node[pos=0.38, below right=1pt, font=\scriptsize\bfseries, text=green!20!black] {lifted path $\ell$};
+
+  \filldraw[fill=red!65!black, draw=black, line width=0.8pt] (1.70, 5.08) circle (2.8pt);
+  \node[anchor=north west, font=\scriptsize\bfseries, text=red!55!black, align=left,
+        fill=white, fill opacity=0.95, text opacity=1, inner sep=1.8pt, rounded corners=1.5pt,
+        draw=red!45!black!55, very thin]
+    at (1.96, 5.04) {$\kappa_L(P) = L^\natural s(P)$\\[-1pt]$= L_{\mathrm{dR}}\ell - P_X n_L$};
+
+  \draw[->, thick, red!60!black, densely dashed] (5.72, 4.84) .. controls (4.75, 5.84) and (3.00, 5.90) .. (1.84, 5.16);
+  \node[font=\scriptsize\bfseries, text=red!55!black,
+        fill=white, fill opacity=0.92, text opacity=1, inner sep=1.2pt, rounded corners=1.5pt]
+    at (4.05, 5.76) {Apply $L^\natural$ ($LP = 0$ on $Z_k$)};
+
+  \draw[->, thick, black!70] (4.20, 3.06) -- (4.20, 2.40)
+    node[midway, right=4pt, font=\scriptsize] {$\pi^\natural$ (forgets $K_X$)};
+
+  \draw[fill=black!4, draw=black!55, line width=0.85pt, rounded corners=5pt]
+    (0.05, 1.72) rectangle (8.35, 2.36);
+  \filldraw[fill=black] (1.70, 2.04) circle (2.2pt);
+  \node[anchor=west, font=\scriptsize] at (1.86, 2.04) {$0 = L(P)$};
+  \filldraw[fill=black] (5.85, 2.04) circle (2.2pt);
+  \node[anchor=west, font=\scriptsize\bfseries] at (6.00, 2.04) {$P \in \mathcal{X}$};
+  \draw[->, thick, red!55!black, densely dashed] (5.72, 2.04) -- (3.45, 2.04)
+    node[midway, above=-1pt, font=\scriptsize\bfseries, text=red!55!black] {$L$};
+
+  \node[gbox, text width=7.95cm, align=flush center, anchor=north] at (4.20, 1.48)
+    {\textbf{Signed binary doubling ($O(\log(2+N))$ steps, $N = k^{o(1)}$):}\\[2pt]
+     $\deg, h(\kappa_L(P)) \le (2+N)^C = k^{o(1)}$ on fixed finite atlas (\S\ref{sec:uve})\\[-1pt]
+     $\Longrightarrow$ Gap \cite[Lem.\,4.1]{OAI-Mon26} kills $L_{\mathrm{dR}}Z - T_X n_L - \kappa_L(P) = 0 \implies \Phi(S_k) \subset H_{k,\mathbb{C}}$};
+\end{scope}
+\end{tikzpicture}}
+\caption{Smooth-divisor blowup presentation and universal-vector-extension complexity mechanism. Panel~(a) shows how blowing up the codimension-$g_X$ locus $Z = e(W) \sqcup P(W)$ replaces it by the smooth relative divisor $D = E_0 \sqcup E_P$ (Lemma~\ref{lem:blowup}), putting $B^\vee$ and $A_d$ inside~\cite[\S8.1]{OAI-Mon26}. Panel~(b) depicts the universal-vector-extension lift $s(P) = \exp^\natural(\ell)$, the exact fiber correction $\kappa_L(P) = L^\natural s(P) = L_{\dR}\ell - P_X n_L \in K_X$ above $LP = 0$ (Lemma~\ref{lem:path-identity}), and the $O(\log(2+N))$ signed binary-doubling bound forcing $\Phi(S_k) \subset H_{k,\C}$ via the fine-sheet gap (Lemma~\ref{lem:complexity} and Proposition~\ref{prop:sheet-incl}).}
+\label{fig:uve}
+\end{figure}
+
+\subsection{Realizing the path column and quotient compatibility}\label{subsec:path-column}
+
+Let $\mathcal{X}^\natural \to W$ be the universal vector extension of $\mathcal{X} \to W$ with vector kernel $K_X$, written additively:
+\[
+0 \longrightarrow K_X \longrightarrow \mathcal{X}^\natural \xrightarrow{\;\pi^\natural\;} \mathcal{X} \longrightarrow 0.
+\]
+The universal vector extension is functorial and commutes with products. Its Lie algebra bundle identifies canonically with $H^1_{\dR}(\mathcal{X}/W)^\vee$ via invariant differentials, with fiberwise analytic uniformization
+\begin{equation}\label{eq:uve-unif}
+0 \longrightarrow H_1(\mathcal{X}_w, \Z) \xrightarrow{\;P_X(w)\;} \Lie(\mathcal{X}^\natural_w)_\C \xrightarrow{\;\exp^\natural\;} \mathcal{X}^\natural_w(\C) \longrightarrow 0,
+\end{equation}
+where $P_X(w)$ is the marked Betti-to-de Rham comparison on homology: the vector fibers of $\pi^\natural$ are contractible, and integrating the invariant forms over a cycle computes the displacement of its lift in $\Lie(\mathcal{X}^\natural_w)_\C$. The differential $d\pi^\natural$ is restriction to holomorphic $1$-forms, with kernel $F^0 H_{1,\dR}(\mathcal{X}_w) = \Lie(K_{X,w})$, and we identify $K_X$ with $\Lie(K_X)$ via its additive coordinates (see Mazur--Messing~\cite{MM74} for the universal extension construction and Fonseca--Matthes~\cite[\S\S2.2--2.5, Propositions~2.4, 2.7, and~3.5]{FM24} for the relative description and Gauss--Manin connection).
+
+After shrinking $W$ over $E_0$, choose an algebraic section lift $s(P) : W \to \mathcal{X}^\natural$ of $P$ (available on an affine open since $\mathcal{X}^\natural \to \mathcal{X}$ is a torsor under the vector bundle $K_X$), lifting the zero section $O$ to the identity. For the marked path from $O$ to $P$, there is a unique relative homology class in the lifted pair projecting to its class; define $\ell(w) \in \Lie(\mathcal{X}^\natural_w)_\C$ to be its integral column against the invariant forms, so that $\exp^\natural(\ell(w)) = s(P(w))$. Projection of pairs induces an isomorphism on relative $H^1$ (matching the absolute cohomology and boundary terms), and invariant relative $1$-forms with zero boundary components lift a basis of $H^1_{\dR}(\mathcal{X}/W)$; adjoining the boundary class dual to $[P] - [O]$ yields an algebraic de Rham frame on $H^1(\mathcal{X}/W, \{O, P\})$ with comparison matrix
+\[
+c_X = \begin{pmatrix} P_X & \ell \\ 0 & 1 \end{pmatrix}.
+\]
+These identifications commute with horizontal transport by functoriality of comparison; in Setting~II, the full algebraic Gauss--Manin connection satisfies $dc_X = -A_X c_X$. Changing the algebraic lift $s(P)$ adds an algebraic section of $K_X$ to $\ell$, leaving the field generated over the base and endpoint coordinates unchanged. Writing $\sigma_X$ for the candidate matrix with columns $(T_X, Z)$ in place of $(P_X, \ell)$, the blocks of $c_X^{-1}\sigma_X$ are
+\begin{equation}\label{eq:ab-blocks}
+a_V = P_X^{-1}T_X, \qquad b_{\ab} = P_X^{-1}(Z - \ell),
+\end{equation}
+while the toric blocks are $m_\mu = t/\theta$ and $b_{\tor} = (z - \log y)/\theta$.
+
+\begin{lemma}[Quotient compatibility of path columns]\label{lem:quotients}
+For a fixed homomorphism $\varphi : \mathcal{X} \to \mathcal{X}'$ over $W$ and compatible markings with chosen algebraic lifts $s(P), s'(\varphi P)$, define
+\[
+\kappa_\varphi(P) := \varphi^\natural s(P) - s'(\varphi P) \in K_{X'}.
+\]
+Then the induced path and candidate columns on $\mathcal{X}'$ are given by
+\begin{equation}\label{eq:quotient-cols}
+\ell' = \varphi_{\dR}\ell - \kappa_\varphi(P), \qquad Z' = \varphi_{\dR} Z - \kappa_\varphi(P).
+\end{equation}
+In particular, the discrepancy projects via $b'_{\ab} = \varphi_B b_{\ab}$, where $\varphi_B$ denotes the induced homology map.
+\end{lemma}
+
+\begin{proof}
+Map the lifted path from $0$ to $s(P)$ by $\varphi^\natural$ and join its endpoint $\varphi^\natural s(P)$ to $s'(\varphi P)$ by a path inside the vector fiber $K_{X'}$, whose integral contribution is $-\kappa_\varphi(P)$; the projected path in $\mathcal{X}'$ is unchanged in homology. The resulting algebraic column $Z' = \varphi_{\dR}Z - \kappa_\varphi(P)$ agrees with $\ell'$ at $x$ and gives $b'_{\ab} = P_{X'}^{-1}(Z' - \ell') = P_{X'}^{-1} \varphi_{\dR}(Z - \ell) = \varphi_B P_X^{-1}(Z - \ell) = \varphi_B b_{\ab}$ since $\varphi_{\dR}P_X = P_{X'}\varphi_B$. Changing a marking by an integral cycle shifts $\ell$ and $Z$ by the corresponding actual and candidate periods, so~\eqref{eq:quotient-cols} holds in the transported marking (and identically for a zero endpoint with lift $0$).
+\end{proof}
+
+\subsection{Arithmetic monodromy closure, \texorpdfstring{$1$}{1}-motive identification, and low-height integral tests}\label{subsec:monodromy-tests}
+
+Pass to the common fixed spreading of $W$ over $E_0$ selected in Section~\ref{sec:engine}. At scale $k$, let $Z_k/E_k \to W$ be the lifted smooth geometrically integral component carrying the fine sheet $S_k$, coarse sheet, and joining path of~\cite[\S\S4.1--4.2]{OAI-Mon26}, and let $\Gamma_k$ be the image of $\pi_1^{\arith}(Z_k/E_k)$ on the marked pure and relative $2$-adic lattices (computed before passing to marking covers).
+
+\medskip\noindent\textbf{Connectedness and pure projection onto $G_{\Q_2}$.}
+Because $Z_k/E_k$ is geometrically integral, the natural homomorphism $\pi_1^{\arith}(Z_k/E_k) \twoheadrightarrow \Gal(\overline{E_k}/E_k)$ is surjective.
+\begin{itemize}
+\item In \emph{Setting~I}, $E_0$ contains Serre's connectedness field for $H_1(A)$ (\cite[\S6.2, p.~19]{OAI-MT26}, \cite[Proposition~3.2(i)]{Zyw22}), so the connected algebraic $2$-adic Galois closure of $\Gal(\overline{E_k}/E_k)$ on $H_1(A, \Q_2)$ remains connected under every finite extension $E_k/E_0$ and equals $G_{\Q_2} = \MT(A)_{\Q_2}$ by~\cite[Theorem~1.1]{OAI-MT26}. Hence $\pr_1(\overline{\Gamma_k}^{\Zar}) = G_{\Q_2}$.
+\item In \emph{Setting~II}, the distinguished coordinate $f = \lambda$ is submersive on $S_k$, hence nonconstant on $Z_k$. Choosing an irreducible algebraic curve $C \subset Z_{k,\C}$ on which $\lambda$ is nonconstant, normalizing $C$, and deleting finitely many points yields a smooth connected curve mapping finite \'etale over a Zariski-open subset of $\PP^1_\C \setminus \{0, 1, \infty\}$. Since deleting finitely many points induces a surjection on topological fundamental groups, the geometric monodromy of $E_\lambda$ on $Z_{k,\C}$ has finite index in the classical Legendre $\Gamma(2)$ monodromy, which in a suitable integral basis of $H_1(E_\lambda, \Z)$ contains the two unipotent matrices $U_0 = \begin{pmatrix} 1 & 2 \\ 0 & 1 \end{pmatrix}$ and $U_1 = \begin{pmatrix} 1 & 0 \\ -2 & 1 \end{pmatrix}$ (\cite[Ch.~2]{Cle03}). Finite index places $U_0^\nu$ and $U_1^\nu$ inside the geometric monodromy on $Z_{k,\C}$ for some $\nu \ge 1$; over $\Q_2$, $\langle U_0^\nu \rangle$ and $\langle U_1^\nu \rangle$ are Zariski-dense in their root subgroups, whose Lie generators and bracket span $\mathfrak{sl}_{2,\Q_2}$, forcing $\SL_{2,\Q_2} \subseteq \pr_1(\overline{\Gamma_k}^{\Zar})$. Because $E_k$ is a number field and $\pi_1^{\arith}(Z_k/E_k) \twoheadrightarrow \Gal(\overline{E_k}/E_k)$, the cyclotomic determinant image in $\Z_2^\times$ is infinite, yielding $\pr_1(\overline{\Gamma_k}^{\Zar}) = \GL_{2,\Q_2} = G_{\Q_2}$.
+\end{itemize}
+In both settings, the kernel of projection $\overline{\Gamma_k}^{\Zar} \twoheadrightarrow G_{\Q_2}$ is a Zariski-closed subgroup of the vector group $(V \oplus \Q(1)^r)_{\Q_2}$, hence connected in characteristic zero. Since $G_{\Q_2}$ is connected, the full Zariski closure $\overline{\Gamma_k}^{\Zar}$ is connected.
+
+\medskip\noindent\textbf{Identification of marked relative homology with $1$-motive realizations.}
+Before invoking~\cite[Theorem~1.2 and Corollary~6.1]{OAI-MT26}, we record the canonical identification---in the exact same Betti marking---between relative homology $H_1(X_w, \{O, P(w)\})$ ($P(w) \neq O$) and the $1$-motive $M_P := [\Z \xrightarrow{1 \mapsto P} X_w]$:
+\begin{enumerate}
+\item \emph{Betti and mixed Hodge identification:} By Deligne~\cite[\S10.1.3]{Del74}, the integral Betti realization $T_\Z(M_P)$ consists of pairs $(n, v) \in \Z \times \Lie(X_w)_\C$ with $\exp_{X_w}(v) = n P(w)$, sitting in the short exact sequence $0 \to H_1(X_w, \Z) \to T_\Z(M_P) \to \Z \to 0$. Mapping a relative $1$-cycle $\gamma \in H_1(X_w, \{O, P(w)\}; \Z)$ of boundary $n([P(w)] - [O])$ to $(n, \int_\gamma \vec{\omega}_{\hol})$ is the identity on $H_1(X_w, \Z)$ and on the boundary quotient $\Z$, hence an isomorphism of integral lattices matching weights $-1, 0$. On complexification, $F^0$ is the kernel of the displacement projection to $\Lie(X_w)_\C$ on both sides (by the definition of $T_\Z(M_P)$ and the canonical relative lifts of holomorphic forms used in Lemma~\ref{lem:path-identity}), preserving signs. For each toric factor $[\Z \xrightarrow{1 \mapsto y_j} \Gm]$, the same identification uses $du/u$ and weights $-2, 0$ as in~\cite[\S3.1]{OAI-Sch26}.
+\item \emph{Arithmetic $2$-adic Kummer identification:} For every $N = 2^j$, the boundary-$1$ classes in $H_1(X_w, \{O, P(w)\}; \Z/N)$ form a torsor under the group $H_1(X_w, \Z/N)$. Sending a boundary-$1$ path to the endpoint of its lift under $[N] : X_w \to X_w$ starting at $O$ maps this torsor bijectively onto $[N]^{-1}(P(w))$ (acting on differences by the period-lattice isomorphism $c \mapsto c/N \bmod \Lambda_{X_w}$ onto $X_w[N]$). For arithmetic Galois equivariance (including over number-field points), consider the finite \'etale $X_w[N]$-torsor $[N] : X_w \to X_w$ over the field of definition, equipped with trivializing lifts $O$ over $O$ and $R \in [N]^{-1}(P(w))$ over $P(w)$. Its relative cohomology class pairs against a boundary-$1$ path to $0$ precisely when $R$ is the lifted endpoint of that path. Testing each character of $X_w[N]$ on the geometric fiber shows by finite-coefficient Artin comparison for the pair that this criterion is equivariant under the full arithmetic Galois action. Passing to the inverse limit over $N = 2^j$ identifies the $2$-adic \'etale realization of $H_1(X_w\cbr \{O, P(w)\})$ with the $2$-adic Kummer realization of $M_P$ in the exact same marking (the abelian analogue of~\cite[\S3.2, pp.~9--10]{OAI-Sch26}; cf.~\cite[(10.1.5)--(10.1.6)]{Del74} and~\cite[\S6.2]{OAI-MT26}).
+\item \emph{Direct sums, equal boundary, and duals:} Taking direct sums with $H_1(\mathcal{A}_w)$ and the toric terms $H_1(\Gm\cbr \{1, y_j(w)\})$, imposing equal boundary on $B$, and dualizing via Lemma~\ref{lem:blowup} and Proposition~\ref{prop:Ad} identifies the Betti MHS and arithmetic $2$-adic realizations of $A_1, A_d$ with those generated by the split $1$-motive.
+\end{enumerate}
+
+Choose a point of the lifted sheet $S_k$ generic over $E_k$. Its embedding of $E_k(Z_k)$ into $\C$ identifies the Galois image on our systems with $\Gamma_k$, since $Z_k$ is smooth and integral and connected finite \'etale covers remain connected over the generic point. By~(1)--(3) above,~\cite[Corollary~6.1]{OAI-MT26} applies directly to the sum of the pure and path $1$-motives (including the Tate object) in this marking, so the connected closure $\overline{\Gamma_k}^{\Zar}$ descends to a connected $\Q$-algebraic subgroup $H_k \subseteq M_{\amb}$ projecting onto $G$: $\overline{\Gamma_k}^{\Zar} = H_{k,\Q_2}$. Moreover, for \emph{every} point $s \in S_k$, the field generated by its coordinates over $E_k$ is finitely generated over $\Q$, and its Galois action factors through $\Gamma_k$ in the same marking; applying~\cite[Corollary~6.1]{OAI-MT26} over that point field yields
+\[
+\MT(M_s)_{\Q_2} = G_2(M_s)^\circ \subseteq G_2(M_s) \subseteq H_{k,\Q_2},
+\]
+which descends to $\MT(M_s) \subseteq H_k$ over $\Q$ by faithful flatness (requiring no connectedness of $G_2(M_s)$ at special points $s$). Consequently, every rational $H_k$-invariant subspace of a tensor construction on these realizations is a sub-mixed Hodge structure at every point $s \in S_k$.
+
+Working at a fixed large scale $k$ and writing $H := H_k$, let $U_H := \ker(H \twoheadrightarrow G) \subseteq V \oplus \Q(1)^r$. The weight cocharacter of $V_0$ places the central dilation $z_0 := 2I_{V_0}$ in $Z(G(\Q))$ with $\mu(z_0) = 4$. Lifting $z_0$ to a $\Q$-point $h_0 \in H(\Q)$ and conjugating $U_H$ separates eigenvalues $2 \neq 4$, giving $U_H = U_{\ab} \oplus U_{\tor}$ with $U_{\ab} \subseteq V$ $G$-invariant. Commuting any element of $H$ with $h_0$ (detailed in Lemma~\ref{lem:levi}(1) below) produces rational vectors $r_{\ab} \in V$ and $r_{\tor} \in \Q^r$ (unique modulo $U_{\ab}$ and $U_{\tor}$) such that $H$ is cut out inside $M_{\amb}$ by
+\begin{equation}\label{eq:H-cocycle}
+b_{\ab} - (a_V - I_V)r_{\ab} \in U_{\ab}, \qquad b_{\tor} - (m_\mu - 1)r_{\tor} \in U_{\tor}.
+\end{equation}
+
+\begin{lemma}[Low-height integral endomorphism and toric tests]\label{lem:integral-tests}
+In the setting above, let $I_1(H) \subset A_1$ be the degree-$1$ vanishing space of $H$ on the unrestricted coordinate system $A_1$ of~\eqref{eq:Ad-def}. For all sufficiently large $k$, $I_1(H)$ admits a rational basis of low height (numerators and denominators $\le k^{o(1)}$), and there exist a bounded list of endomorphisms $L \in \End(\mathcal{X})$ (over $E_0$ in Setting~I, and in $\Mat_m(\Z)$ on $E_\lambda^m$ in Setting~II) with
+\[
+\bigcap_L \ker L_B = U_{\ab}, \qquad n_L := L_B r_{\ab} \in H_1(\mathcal{X}_x, \Z),
+\]
+such that both the coordinates of $L$ in a fixed integral endomorphism basis and the entries of $n_L$ are bounded in absolute value by $k^{o(1)}$. Similarly, $U_{\tor}$ is cut out by a bounded list of integral rows $l \in \Z^r$ with $l r_{\tor} \in \Z$, all entries bounded by $k^{o(1)}$.
+\end{lemma}
+
+\begin{proof}
+Consider the evaluation functional $e_0 \in \Lambda_{A_1}^\vee$ at $1 \in M_{\amb}$ on the dual of the degree-$1$ system $A_1$, using the common fixed spreading of Section~\ref{sec:engine}. Its $\Gamma_k$-translates are evaluations on $\Gamma_k^{-1}$, so by Zariski density their annihilator in $A_1 \otimes \Q_2$ is $I_1(H) \otimes \Q_2$. By Proposition~\ref{prop:Ad}(2), \cite[Theorem~6.1]{OAI-Mon26} applies to $A_1^\vee$ and produces a low-height rational basis of $\langle \Gamma_k e_0 \rangle_{\Q_2}$; fixed-size rational elimination yields a low-height rational basis of its annihilator $I_1(H)$.
+
+The abelian translation coefficients of $I_1(H)$ span $U_{\ab}^\perp$: restricting to $U_H$ gives one inclusion, while expanding any row of the first relation in~\eqref{eq:H-cocycle} is linear in the entries of $a$ (as $a \mapsto a_V$ is linear) with zero toric coefficients, giving the reverse inclusion. Fixed-size minors therefore produce a low-height rational basis of $U_{\ab}$. Solving $L_B U_{\ab} = 0$ inside a fixed integral basis of $\End(\mathcal{X})$ tensored with $\Q$ produces a bounded list of low-height solutions whose common kernel equals $U_{\ab}$: in Setting~I, $U_{\ab}$ is $G$-invariant and hence a rational sub-Hodge structure of $H_1(X, \Q)$, so by Poincar\'e reducibility a rational complementary projector with kernel $U_{\ab}$ lies in $\End^0(X)$ (defined over $E_0$); in Setting~II, every $\GL_2$-submodule of $(\Q^2)^m$ is $\Q^2 \otimes_\Q W_0$ for a rational subspace $W_0 \subseteq \Q^m$, so the required projectors lie in $\Mat_m(\Q)$ over the whole base.
+
+For each row of $L_B$, express it (with zero toric translation part) as a low-height rational linear combination of the basis of $I_1(H)$, and evaluate that combination at $(z_0, 4, 0, 0) = (2I_{V_0}, 4, 0, 0)$. Since $L_B$ annihilates $U_{\ab}$ and $z_0$ acts on $V$ by $2$, the negative of this value equals the corresponding entry of $L_B r_{\ab}$ (independently of the chosen combination). In the toric case, the separate multiplier coordinate $m_\mu$ gives a low-height rational basis of $U_{\tor}^\perp$, and evaluating at $(2I_{V_0}, 4, 0, 0)$ and dividing the negative value by $4 - 1 = 3$ recovers $l r_{\tor}$. Clearing denominators of bounded count and low height preserves the subpower entry bound $N \le k^{o(1)}$ and completes the proof.
+\end{proof}
+
+\subsection{Exact path identity, binary-doubling complexity, and fine-sheet inclusion}\label{subsec:binary-doubling}
+
+\begin{lemma}[Exact universal-vector-extension path identity]\label{lem:path-identity}
+In the marking on the fine sheet $S_k$ of Lemma~\ref{lem:integral-tests}, every integral abelian test $(L, n_L)$ satisfies
+\begin{equation}\label{eq:path-id}
+LP = 0, \qquad L_{\dR}\ell - P_X n_L = \kappa_L(P), \qquad \kappa_L(P) := L^\natural s(P) \in K_X,
+\end{equation}
+and every integral toric test $l$ satisfies $l \log y = \theta (l r_{\tor})$ identically on $S_k$.
+\end{lemma}
+
+\begin{proof}
+At a generic complex point $s \in S_k$, consider the marked abelian path extension $V \oplus \Q$ (last coordinate recording boundary), on which $H$ acts by $(v, d) \mapsto (a_V v + d b_{\ab}, d)$. The $G$-invariant subspace $U_{\ab}$ is a sub-Hodge structure, and in the quotient extension $(V/U_{\ab}) \oplus \Q$ the rational vector $(-r_{\ab} \bmod U_{\ab}, 1)$ is fixed by $H$ by~\eqref{eq:H-cocycle}. By Tannakian duality for $\MT(M_s) \subseteq H$, this vector is the image of $1$ under a morphism from $\Q(0)$. Strictness of the Hodge filtration on the quotient~\cite[Theorem~2.3.5]{Del71} yields a complex vector $u \in U_{\ab} \otimes_\Q \C$ such that $(-r_{\ab} + u, 1) \in F^0$ upstairs.
+
+Pair $(-r_{\ab} + u, 1)$ with the canonical relative lifts of holomorphic $1$-forms on $\mathcal{X}_s$, which have zero boundary component and lie in $F^1$ (in the coordinates of Section~\ref{subsec:path-column}, these are the pullbacks of holomorphic differentials, vanishing on $\Lie K_X$). Orthogonality of $F^0$ and $F^1$ gives
+\[
+d\pi^\natural\bigl(\ell - P_X r_{\ab} + P_X u\bigr) = 0.
+\]
+Using $L_{\dR} P_X = P_X L_B$, functoriality of $d\pi^\natural$, and $L_B u = 0$, we obtain $L_{\dR}\ell - P_X n_L \in \ker(d\pi^\natural) = \Lie(K_{X,s})$. Applying $\exp^\natural$ kills the integral period $P_X n_L \in P_X H_1(\mathcal{X}_s, \Z)$ and maps $L_{\dR}\ell$ to $L^\natural \exp^\natural(\ell) = L^\natural s(P(s))$, while $\exp^\natural$ is the identity on $\Lie(K_{X,s}) = K_{X,s}$. This proves both $LP(s) = \pi^\natural(L^\natural s(P(s))) = 0$ and $L_{\dR}\ell - P_X n_L = L^\natural s(P(s)) \in K_{X,s}$. For the torus, $H_1(\Gm)$ has $F^0 = 0$, so pairing with $du_j/u_j$ gives $l \log y = \theta(l r_{\tor})$ with no vector term. Because generic complex points over $E_k$ are analytically dense in $S_k$, continuity extends~\eqref{eq:path-id} everywhere on $S_k$ (and $LP = 0$ holds algebraically on the entire irreducible component $Z_k$).
+\end{proof}
+
+Notice that one cannot discard $\kappa_L(P)$ from the second-kind coordinates: adding an exact differential $dh$ changes a path integral by $h(P) - h(0)$ without altering periods. The next lemma bounds the algebraic complexity of $\kappa_L(P)$ uniformly in the coefficients of $L$.
+
+\begin{lemma}[Uniform algebraic complexity via signed binary doubling]\label{lem:complexity}
+Fix the original affine coordinates of $W$ over $E_0$. For any test $(L, n_L)$ of Lemma~\ref{lem:integral-tests}, let $N \ge 1$ dominate the absolute values of the integral coordinates of $L$ (in the fixed endomorphism basis) and of the entries of $n_L$. On a dense Zariski-open subset $U_k \subseteq Z_k$ (where $LP = 0$ holds on $Z_k$), each coordinate of $\kappa_L(P)$ is a ratio of polynomials in the original affine coordinates of $W$ with coefficients in $E_0$ whose degrees and logarithmic Weil heights are at most $(2 + N)^C$, for a constant $C > 0$ depending only on the fixed data on $W$ (independent of $k$, $L$, and $N$). The same bound holds for a common denominator and for the coordinates of $L_{\dR}Z - T_X n_L - \kappa_L(P)$.
+\end{lemma}
+
+\begin{proof}
+Shrink $W$ once over $E_0$ so that the vector bundle $K_X$ is trivialized. All geometric objects involved are of finite type over the fixed number field $E_0$. Fix finite affine covers of the total spaces and finite lists of rational formulas over $E_0$ for group addition, negation, doubling $[2]$, the finitely many basis endomorphisms on $\mathcal{X}^\natural$, the initial lift $s(P)$, and the inverse isomorphism from the closed kernel $K_X \subset \mathcal{X}^\natural$ to its additive coordinates. For each morphism in this finite list, intersect each source chart with the preimage of each target chart and cover the resulting open by finitely many principal opens, on which all coordinates are polynomial fractions with denominators nonvanishing on their domains; for the final kernel map, regular functions on a kernel chart lift to polynomials on the ambient chart because $K_X$ is closed. In Setting~II, all formulas carry the base coordinate $\lambda$ and the basis endomorphisms are the fixed matrix units on $E_\lambda^m$; in Setting~I, they are the fixed integral basis of $\End(X)$.
+
+Compute $L^\natural s(P)$ as a sum of integral multiples of the finitely many basis-endomorphism images of $s(P)$ (additivity and functoriality of the universal vector extension ensure that the lift of a sum equals the sum of the lifts). Performing signed binary multiplication for each integer coefficient of size $\le N$ together with a fixed number of final additions requires at most $C_0 \log(2 + N)$ successive compositions of maps from our finite list. At each step, choose a chart valid at the generic point of the irreducible component $Z_k$ (intermediate values may vanish, and the sole algebraic equation needed for the final kernel chart is $LP = 0$, which holds identically on $Z_k$ by Lemma~\ref{lem:path-identity}). These chart selections introduce no field extensions beyond $E_0$ and no defining equations for $Z_k$, and the resulting rational expressions in the original affine coordinates of $W$ hold on a common nonempty dense Zariski-open $U_k \subseteq Z_k$.
+
+To track algebraic complexity, represent each coordinate as a fraction of polynomials with coefficients in $\mathcal{O}_{E_0}$ (including nonzero constant denominators), and assign to a nonzero polynomial $Q \in \mathcal{O}_{E_0}[W_{\mathrm{coord}}]$ the size
+\[
+\mathrm{sz}(Q) := 1 + \deg Q + \max_{\iota : E_0 \hookrightarrow \C} \log \max\bigl(1, \|\iota Q\|_1\bigr),
+\]
+using the $\ell^1$ sum of absolute values of coefficients at every embedding $\iota$, with $\mathrm{sz}(0) := 1$ and the maximum over coordinates for a tuple of fractions. Products add degrees and are submultiplicative in $\|\cdot\|_1$; sums of a bounded number of products add at most the logarithm of the summand count to the maximum $\log \|\cdot\|_1$. Substituting a fixed finite list of rational formulas and clearing denominators via a fixed number of multiplications therefore multiplies $\mathrm{sz}$ by at most a fixed constant $B \ge 2$ per step. After at most $C_0 \log(2 + N)$ steps, the resulting size is bounded by $B^{C_0 \log(2 + N)} \cdot O(1) \le (2 + N)^C$. Because coefficients lie in $\mathcal{O}_{E_0}$ (zero finite-place contribution to the affine height once a leading $1$ is adjoined) and the number of variables is fixed, this bounds both degrees and logarithmic Weil heights by $(2 + N)^C$, and the same holds for a common denominator and for $L_{\dR}Z - T_X n_L - \kappa_L(P)$.
+\end{proof}
+
+\begin{proposition}[Fine-sheet inclusion $\Phi(S_k) \subset H_{k,\C}$]\label{prop:sheet-incl}
+For all sufficiently large scales $k$, the entire fine sheet $S_k$ satisfies $\Phi(S_k) \subset H_{k,\C}$, and hence $\Phi_p(S_k, p) \subseteq (H_{k,\C}, 1)$ for every $p \in S_k$.
+\end{proposition}
+
+\begin{proof}
+For each integral abelian test $(L, n_L)$ of Lemma~\ref{lem:integral-tests} (with coefficient bound $N = k^{o(1)}$), subtracting~\eqref{eq:path-id} from $L_{\dR}Z - T_X n_L$ gives the exact sheet identity
+\begin{equation}\label{eq:sheet-id}
+L_{\dR}Z - T_X n_L - \kappa_L(P) \;=\; L_{\dR}(Z - \ell) + (P_X - T_X)n_L.
+\end{equation}
+On a fixed compact neighborhood of $x$ in $W(\C)$, both $Z - \ell$ and $P_X - T_X$ are analytic and vanish at $x$, while the entries of $L_{\dR}$ are bounded by a fixed multiple of $N$. Since $\sup_{w \in S_k} \|w - x\| = o(e^{-Ck})$ for every fixed $C > 0$ (\cite[\S4.1]{OAI-Mon26}) and $N = k^{o(1)}$, the right-hand side of~\eqref{eq:sheet-id} is $o(e^{-Ck})$ uniformly on $S_k$ for every fixed $C > 0$.
+
+By Lemma~\ref{lem:complexity}, on the dense Zariski-open $U_k \subseteq Z_k$, clearing the common denominator $D_L$ of $L_{\dR}Z - T_X n_L - \kappa_L(P)$ produces polynomial numerators in the original affine coordinates of $W$ over $E_0$ of degree and logarithmic Weil height at most $(2 + N)^C = k^{o(1)}$---hence of low bit size in the sense of~\cite[\S4.1]{OAI-Mon26}---while $|D_L(w)| \le \exp(k^{o(1)})$ uniformly on the bounded sheet $S_k$. Because $Z_k$ is geometrically integral and $S_k$ is a nonempty analytic open subset, $U_k \cap S_k$ is dense in $S_k$; on $U_k \cap S_k$ the polynomial numerator agrees with $D_L$ times the right-hand side of~\eqref{eq:sheet-id}, so by continuity the numerator is $o(e^{-Ck})$ everywhere on $S_k$. By the fine-sheet gap~\cite[Lemma~4.1]{OAI-Mon26}, any nonzero low-bit-size polynomial has modulus at least $\exp(-k^\gamma)$ everywhere on $S_k$ ($\gamma < 1$). Consequently every numerator vanishes identically on $S_k$. Dividing by $D_L$ on $U_k \cap S_k$ and taking limits shows that~\eqref{eq:sheet-id} vanishes identically on $S_k$. (Note that only an upper bound on $|D_L|$ is used; no lower bound at intermediate steps or single-chart coverage of $S_k$ is needed. Since the number of tests is uniformly bounded, the sequential gap lemma applies directly.)
+
+Using $T_X = P_X a_V$ and $L_B a_V = a_V L_B$ (since $L_B$ commutes with $G$), multiplying the vanishing right-hand side of~\eqref{eq:sheet-id} on the left by $P_X^{-1}$ yields
+\[
+L_B\bigl(P_X^{-1}(Z - \ell) - (a_V - I_V)r_{\ab}\bigr) \;=\; L_B\bigl(b_{\ab} - (a_V - I_V)r_{\ab}\bigr) \;=\; 0
+\]
+everywhere on $S_k$. Since $\bigcap_L \ker L_B = U_{\ab}$, this establishes the first relation of~\eqref{eq:H-cocycle} on $S_k$. For each integral toric test $l$ of Lemma~\ref{lem:integral-tests}, Lemma~\ref{lem:path-identity} gives
+\[
+l z - t(l r_{\tor}) \;=\; l(z - \log y) + (\theta - t)(l r_{\tor}),
+\]
+which is directly a low-bit-size polynomial on $W$ decaying as $o(e^{-Ck})$ on $S_k$; the same gap~\cite[Lemma~4.1]{OAI-Mon26} forces $l(b_{\tor} - (m_\mu - 1)r_{\tor}) = 0$ on $S_k$, proving the second relation of~\eqref{eq:H-cocycle}. Thus $\Phi(S_k) \subset H_{k,\C}$, and because $H_{k,\C}$ is a group, $\Phi_p(S_k, p) = \Phi(p)^{-1}\Phi(S_k) \subseteq (H_{k,\C}, 1)$ for every $p \in S_k$.
+\end{proof}
+
+\begin{remark}[Projection to quotients]\label{rem:quotient-proj}
+Lemma~\ref{lem:quotients} also governs passage to quotients in applications of Theorem~\ref{thm:transfer}: keeping the original pure periods $P_0$, replacing $(P, \ell, Z)$ by $(\varphi P, \ell', Z')$ via~\eqref{eq:quotient-cols}, and projecting toric coordinates by an integral matrix maps the discrepancy $\Phi$ via the induced homomorphism of semidirect products. The induced rational map of algebraic loci is defined near $x$ and dominant (since its image at $x$ is generic in the target locus), hence has surjective differential at $x$ in characteristic zero by generic smoothness, so the projected tangent space $A_x$ coincides with the target differential image.
+\end{remark}
+
+\section{Uniform Moving-Sheet Engine and Proof of Theorem~\texorpdfstring{\ref{thm:transfer}}{1.1}}\label{sec:engine}
+
+We now construct the degree-$1$ Levi shear, uniform order-of-contact and constructibility bounds, transverse jet filtration, and uniform mean jet-order bound, culminating in the proof of Theorem~\ref{thm:transfer} (overviewed in Figure~\ref{fig:engine}).
+
+\begin{figure}[ht]
+\centering
+\resizebox{\textwidth}{!}{\begin{tikzpicture}[
+    >=Latex,
+    font=\small,
+    pbox/.style={rectangle, rounded corners=3pt, fill=blue!7!white, draw=blue!42!black,
+      line width=0.80pt, inner sep=4.4pt, font=\scriptsize},
+    gbox/.style={rectangle, rounded corners=3pt, fill=green!14!teal!12, draw=green!32!black,
+      line width=0.95pt, inner sep=4.4pt, font=\scriptsize}
+]
+
+\node[anchor=west, font=\bfseries\footnotesize] at (0.00, 6.72)
+  {(a) Uniform moving-sheet transfer (\S\ref{sec:engine}, Thm.~\ref{thm:transfer})};
+
+\node[pbox, text width=7.65cm, align=flush center, anchor=north] (s1) at (4.00, 6.38)
+  {\textbf{1. Weight-Split Levi Shear $\psi_{r_0}$ (Lem.~\ref{lem:levi}):}\\[1pt]
+   Central $z_0 = 2I$ ($\mu = 4 \neq 2$) splits $U_H = U_{\mathrm{ab}} \oplus U_{\mathrm{tor}}$;\\[-1pt]
+   deg-$1$ affine shear $\psi_{r_0}(H_k) = G \ltimes U_{H_k}$ removes moving cocycle $r_0(k)$\\[-1pt]
+   $\Longrightarrow q(H_k, d) \ge c_0 d^h$ \textbf{uniform in $k, r_0$}, and $I_d(H_k)$ generates $J_{H_k}$ ($d \ge d_0$)};
+
+\node[pbox, text width=3.56cm, align=flush center, minimum height=3.12cm, below=0.28cm of s1.south west, anchor=north west] (s2)
+  {\textbf{2. Uniform Contact}\\[2pt]
+   Noetherian Taylor ideal\\
+   stabilizes at order $C$:\\[2pt]
+   if $(H_k, 1) \not\subseteq Y_p$,\\
+   $\operatorname{codim} (F'_p)^j \le C_1 j^{h-1}$\\[2pt]
+   (Lem.~\ref{lem:contact}(1))};
+
+\node[pbox, text width=3.56cm, align=flush center, minimum height=3.12cm, below=0.28cm of s1.south east, anchor=north east] (s3)
+  {\textbf{3. Fixed-Spreading Ceiling}\\[1pt]
+   $U = A_d \oplus A_d^{\mathcal{T}}$, chain $B_0 \subset B_1$,\\
+   $\exp(O(k^\gamma))$ adapted frame\\
+   \& Deligne $I^{p,q}$\\[-1pt]
+   (\cite[Prop.\,7.1]{OAI-Mon26}):\\
+   $h(F'_p)/q \le C_0 d$ (Prop.~\ref{prop:mean-order})};
+
+\node[gbox, text width=7.65cm, align=flush center, below=0.34cm of s3.south east, anchor=north east] (s4)
+  {\textbf{4. Contradiction for Fixed $d > d^*$ (Panel (b)) + Fine-Sheet Inclusion:}\\[1pt]
+   $(H_{k,\mathbb{C}}, 1) \subseteq Y_p$ and $\omega_p(v_p) \in \operatorname{Lie}(H_{k,\mathbb{C}})$ with $df_p(v_p) \neq 0$ for all $p \in S_k$};
+
+\node[gbox, text width=7.65cm, align=flush center, fill=green!18!teal!16, below=0.30cm of s4.south west, anchor=north west] (s5)
+  {\textbf{5. Chevalley $E_0$-Constructibility of $\mathcal{C}$ (Lem.~\ref{lem:contact}(2)) \& $S_k \to x$:}\\[1pt]
+   $x \in \overline{\mathcal{C}}^{\Zar} = W \implies x \in \mathcal{C}$: $(H^*, 1) \subseteq \Phi(W, x)$,\; $\omega_x(v) \in \operatorname{Lie}(H^*)$,\; $df_x(v) \neq 0$};
+
+\draw[->, thick, black!70] (s1.south -| s2.north) -- (s2.north);
+\draw[->, thick, black!70] (s1.south -| s3.north) -- (s3.north);
+\draw[->, thick, black!70] (s2.south) -- (s2.south |- s4.north);
+\draw[->, thick, black!70] (s3.south) -- (s3.south |- s4.north);
+\draw[->, thick, green!28!black] (s4.south) -- (s5.north);
+
+\begin{scope}[shift={(9.45, 0.85)}]
+  \node[anchor=west, font=\bfseries\footnotesize] at (-0.42, 5.87)
+    {(b) Mean jet order $h(F'_p)/q$ if $(H_{k,\mathbb{C}}, 1) \not\subseteq Y_p$};
+
+  \begin{scope}
+    \clip (0.0, 0.0) rectangle (6.05, 5.30);
+
+    \fill[red!13] (0.0, 0.0) -- (6.05, 3.388) -- (6.05, 5.30) -- (0.0, 5.30) -- cycle;
+
+    \fill[black!4] (0.0, 0.0) -- (6.05, 0.0) -- (6.05, 3.388) -- cycle;
+
+    \fill[red!36, postaction={pattern=north west lines, pattern color=red!55!black!72}]
+      (2.25, 1.260) -- (6.05, 4.745) -- (6.05, 3.388) -- cycle;
+
+    \draw[red!65!black, dash dot, line width=1.35pt] (0.0, 0.0) -- (6.05, 3.388);
+    \node[anchor=south west, font=\scriptsize\bfseries, text=red!65!black, rotate=29.2] at (0.26, 0.24) {ceiling $C_0 d$};
+
+    \draw[green!28!black, line width=1.45pt] (0.88, 0.0) -- (6.05, 4.745);
+
+    \draw[black!70, densely dashed, line width=0.85pt] (2.25, 0.0) -- (2.25, 1.260);
+
+    \filldraw[fill=white, draw=black, line width=1.0pt] (2.25, 1.260) circle (2.8pt);
+  \end{scope}
+
+  \draw[thick, ->] (0.0, 0.0) -- (6.18, 0.0);
+  \node[anchor=north east, font=\scriptsize] at (6.18, -0.08) {degree $d \ge d_0$};
+  \draw[thick, ->] (0.0, 0.0) -- (0.0, 5.42);
+  \node[rotate=90, anchor=south, font=\scriptsize] at (-0.28, 2.65) {Mean jet order $h(F'_p)/q$};
+
+  \draw[thick] (2.25, 0.08) -- (2.25, -0.09);
+  \node[anchor=north, font=\scriptsize\bfseries] at (2.25, -0.10) {$d^* = \max\limits_{h} \dfrac{(C_1/c_0)L_0^h}{L_0 - C_0}$};
+
+  \node[anchor=north west, font=\scriptsize, text=red!65!black, align=left] at (0.10, 5.18)
+    {\textbf{Forbidden for $k \gg 0$} (Prop.~\ref{prop:mean-order})\\[2pt]
+     $\tfrac{h(F'_p)}{q} \le C_0\,d$,\quad $C_0 = \tfrac{3-\eta_0}{\eta_0}$};
+
+  \node[anchor=north west, font=\scriptsize\bfseries, text=green!20!black, align=left,
+        text width=3.02cm, fill=white, fill opacity=0.95, text opacity=1, inner sep=2.2pt,
+        rounded corners=2pt, draw=green!35!black!65, very thin]
+    (hbox) at (0.12, 3.92) {If $(H_k, 1) \not\subseteq Y_p$:\\[-1pt]$\ge L_0 d - \tfrac{C_1}{c_0} L_0^h$\\[-1pt]{\normalfont\scriptsize ($L_0 > C_0$, unif.\ in $k$)}};
+  \draw[->, thick, green!28!black] (3.30, 3.34) -- (4.46, 3.30);
+
+  \node[anchor=south east, font=\scriptsize\bfseries, text=red!65!black, align=flush center,
+        text width=3.02cm, fill=white, fill opacity=0.96, text opacity=1, inner sep=2.5pt,
+        rounded corners=2pt, draw=red!55!black, thin]
+    (cbox) at (5.98, 0.24) {\textbf{Contradiction} ($d > d^*$)\\[-1pt]$\Longrightarrow (H_{k,\mathbb{C}}, 1) \subseteq Y_p$};
+  \draw[->, thick, red!65!black] (cbox.north) -- (5.22, 3.42);
+\end{scope}
+\end{tikzpicture}}
+\caption{Uniform moving-sheet transfer architecture and mean jet-order contradiction. Panel~(a) traces the five steps from the degree-$1$ weight-split Levi shear $\psi_{r_0}$ (Lemma~\ref{lem:levi}) through uniform contact (Lemma~\ref{lem:contact}(1)) and the fixed-spreading ceiling (Proposition~\ref{prop:mean-order}) to Chevalley constructibility at the generic point $x$ (Theorem~\ref{thm:transfer}). Panel~(b) shows the resulting contradiction for fixed degree $d > d^*$ whenever $(H_{k,\C}, 1) \not\subseteq Y_p$.}
+\label{fig:engine}
+\end{figure}
+
+\subsection{Levi splitting, affine-linear shear, uniform Hilbert bound, and local ideal generation}\label{subsec:levi}
+
+For a field $F \in \{\Q, \C\}$ and any algebraic subgroup $H \subseteq M_{\amb, F}$ defined over $F$, write $A_{d, F} := A_d \otimes_\Q F = F[\mathcal{M}]_{\le d}$ and set
+\[
+I_{d, F}(H) := \{p \in A_{d, F} : p|_H = 0\}, \qquad
+Q_{d, F}(H) := A_{d, F} / I_{d, F}(H), \qquad
+q(H, d) := \dim_F Q_{d, F}(H).
+\]
+When $H$ is defined over $\Q$, we write $I_d(H) := I_{d,\Q}(H)$ and $Q_d(H) := Q_{d,\Q}(H)$; scalar extension gives $I_{d,\C}(H_\C) = I_d(H) \otimes_\Q \C$ and $Q_{d,\C}(H_\C) = Q_d(H) \otimes_\Q \C$ canonically.
+
+\begin{lemma}[Levi splitting, degree-$1$ affine-linear shear, uniform Hilbert bound, and local ideal generation]\label{lem:levi}
+Let $F \in \{\Q, \C\}$, and let $H \subseteq M_{\amb, F}$ be any connected algebraic subgroup defined over $F$ projecting onto $G_F$, with unipotent radical $U_H := \ker(H \twoheadrightarrow G_F) \subseteq V_F \oplus F^r$ and dimension $h := \dim H = d_G + \dim_F U_H$.
+\begin{enumerate}
+\item \emph{(Weight splitting and Levi complement.)} $U_H$ splits over $F$ as $U_H = U_{\ab} \oplus U_{\tor}$ with $U_{\ab} \subseteq V_F$ a $G_F$-invariant $F$-subspace and $U_{\tor} \subseteq F^r$. Moreover, there exists $r_0 = (r_{\ab}, r_{\tor}) \in V_F \oplus F^r$ (unique modulo $U_H$) such that
+\[
+H = \bigl\{(a, m_\mu, b_{\ab}, b_{\tor}) \in M_{\amb, F} : b_{\ab} - (a_V - I_V)r_{\ab} \in U_{\ab},\;\; b_{\tor} - (m_\mu - 1)r_{\tor} \in U_{\tor}\bigr\}.
+\]
+\item \emph{(Degree-$1$ affine-linear shear and uniform Hilbert lower bound.)} The $F$-automorphism $\psi_{r_0} : \mathcal{M}_F \xrightarrow{\sim} \mathcal{M}_F$ defined by
+\[
+\psi_{r_0}(a, m_\mu, b_{\ab}, b_{\tor}) := \bigl(a,\; m_\mu,\; b_{\ab} - (a_V - I_V)r_{\ab},\; b_{\tor} - (m_\mu - 1)r_{\tor}\bigr)
+\]
+is an invertible affine-linear automorphism of total degree $1$ (with inverse $\psi_{-r_0}$) satisfying $\psi_{r_0}(H) = G_F \ltimes U_H$. Consequently $\psi_{r_0}^*$ induces a degree-preserving $F$-isomorphism $Q_{d, F}(G_F \ltimes U_H) \xrightarrow{\sim} Q_{d, F}(H)$, so $q(H, d)$ depends only on $d$ and the discrete integer $u_H := \dim_F U_H \in \{0, \dots, d_V + r\}$, and is completely independent of $r_0$ and $F$. In particular, there exists a constant $c_0 = c_0(G, d_V, r) > 0$, independent of $F$, $H$, and $d$, such that
+\[
+q(H, d) \;\ge\; c_0\, d^h \qquad \text{for all } d \ge 1.
+\]
+\item \emph{(Local ideal generation.)} In the local convergent analytic ring $\mathcal{O} := \mathcal{O}_{\mathcal{M}_\C, 1}$ with maximal ideal $\mathfrak{m}$, let $J_H \subset \mathcal{O}$ be the ideal of the germ $(H_\C, 1)$. For every $d \ge d_0(G)$, the complex vector space $I_{d,\C}(H_\C) \subset \mathcal{O}$ generates $J_H$ as an ideal of $\mathcal{O}$ (and when $H$ is defined over $\Q$, $I_d(H)$ generates $J_H$ over $\mathcal{O}$).
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) The weight cocharacter of $V_0$ places the central dilation $z_0 := 2I_{V_0}$ in $Z(G(\Q)) \subseteq Z(G(F))$, with $\mu(z_0) = 4$. Because the fiber of $H \twoheadrightarrow G_F$ over $z_0$ is a torsor under the vector group $U_H$ over $F$, it admits an $F$-rational point $h_0 = (2I_{V_0}, v_0, w_0) \in H(F)$. Conjugating any $(I_{V_0}, u_{\ab}, u_{\tor}) \in U_H$ by $h_0$ yields $(I_{V_0}, 2u_{\ab}, 4u_{\tor}) \in U_H$; since $2 \neq 4$ in characteristic zero, the eigenspaces separate over $F$ and yield $U_H = U_{\ab} \oplus U_{\tor}$, with $U_{\ab}$ $G_F$-stable by conjugation. Set $r_{\ab} := v_0 \in V_F$ and $r_{\tor} := \frac{1}{3}w_0 \in F^r$. For any $h = (a, b_{\ab}, b_{\tor}) \in H$, the commutator $[h_0, h]$ projects to $[z_0, a] = I_{V_0}$ in $G_F$ and therefore lies in $U_H$. Direct computation gives
+\[
+(h_0 h)(h h_0)^{-1} = \bigl(I_{V_0},\; b_{\ab} - (a_V - I_V)v_0,\; 3b_{\tor} - (\mu(a) - 1)w_0\bigr) \in U_H.
+\]
+Dividing the toric component by $3$ yields $b_{\ab} - (a_V - I_V)r_{\ab} \in U_{\ab}$ and $b_{\tor} - (\mu(a) - 1)r_{\tor} \in U_{\tor}$. Since the locus defined by these equations is a connected subgroup of dimension $d_G + \dim_F U_H = \dim H$ containing $H$, equality holds.
+
+(2) Since $a \mapsto a_V$ is linear in $a$ and $m_\mu$ is a linear coordinate on $\mathcal{M}_F$, both $\psi_{r_0}$ and $\psi_{-r_0}$ are affine-linear $F$-automorphisms of total degree $1$. Hence $\psi_{r_0}^*$ preserves $A_{d, F} = F[\mathcal{M}]_{\le d}$ and maps $I_{d, F}(G_F \ltimes U_H)$ isomorphically onto $I_{d, F}(H)$. Choosing an $F$-linear direct-sum complement of $U_H$ in $V_F \oplus F^r$ identifies $Q_{d, F}(G_F \ltimes U_H)$ with the degree-$\le d$ filtration of $F[\overline{G}^{\mathcal{M}_0}] \otimes_F F[U_H]$: for $u_H = 0$, $q(H, d) = \dim_\Q \Q[\overline{G}^{\mathcal{M}_0}]_{\le d}$, while for $u_H \ge 1$,
+\[
+q(H, d) = \sum_{j=0}^d \binom{j + u_H - 1}{u_H - 1} \dim_\Q \Q\bigl[\overline{G}^{\mathcal{M}_0}\bigr]_{\le d - j}.
+\]
+By Hilbert--Samuel for the fixed irreducible affine variety $\overline{G}^{\mathcal{M}_0}$ of dimension $d_G$, there exists $c_G > 0$ with $\dim_\Q \Q[\overline{G}^{\mathcal{M}_0}]_{\le \ell} \ge c_G(\ell + 1)^{d_G}$ for all $\ell \ge 0$. Summing over $0 \le j \le d$ yields $q(H, d) \ge c_0 d^{d_G + u_H} = c_0 d^h$ with $c_0 > 0$ depending only on $(G, d_V, r)$.
+
+(3) Over $F = \C$, both $\det a$ and $m_\mu$ are units in $\mathcal{O}$ at $1 = (I_{V_0}, 1, 0, 0)$, so the germ $(G_\C \ltimes U_{H,\C}, 1)$ coincides with $(\overline{G}^{\mathcal{M}_0}_\C \times U_{H,\C}, 1)$. Because $\overline{G}^{\mathcal{M}_0}_\C$ is smooth at $(I_{V_0}, 1)$ and $U_{H,\C}$ is a complex linear subspace, the local ideal $J_{G \ltimes U_H} \subset \mathcal{O}$ is generated by the fixed generators of $I(\overline{G}^{\mathcal{M}_0})$ (all of degree $\le d_0(G)$) together with the complex linear equations of $U_{H,\C}$ (degree $1$). Pulling back by the degree-preserving automorphism $\psi_{r_0}$ over $\C$ shows that $I_{d,\C}(H_\C)$ generates $J_H$ in $\mathcal{O}$ for every $d \ge d_0(G)$.
+\end{proof}
+
+\subsection{Uniform order of contact, constructibility, and the transverse jet filtration}\label{subsec:contact-jets}
+
+We next establish the non-abelian uniform contact and constructibility lemma over all $p \in W(\C)$ and all connected complex subgroups $H \subseteq M_{\amb,\C}$ projecting onto $G_\C$ (the split $1$-motive analogue of~\cite[Lemmas~5.1--5.2]{OAI-Sch26}).
+
+\begin{lemma}[Uniform order of contact and constructibility over $E_0$]\label{lem:contact}
+After shrinking $W$ to a nonempty smooth affine open over $E_0$ (still containing $x$), there exists a constant $C_1 > 0$ with the following properties. For every $p \in W(\C)$ and every connected complex algebraic subgroup $H \subseteq M_{\amb,\C}$ projecting onto $G_\C$ (with $h = \dim H$), let $J_H, J_{Y_p} \subset \mathcal{O} = \mathcal{O}_{\mathcal{M}_\C, 1}$ denote the ideals of $(H, 1)$ and $Y_p = \Phi_p(W, p)$.
+\begin{enumerate}
+\item If $(H, 1) \not\subseteq Y_p$, then for every integer $j \ge 1$,
+\[
+\dim_\C \mathcal{O} / (J_H + J_{Y_p} + \mathfrak{m}^j) \;\le\; C_1\, j^{h - 1}.
+\]
+\item The locus $\mathcal{C} \subseteq W$ of points $p \in W$ for which there exist a connected complex subgroup $H \subseteq M_{\amb,\C}$ projecting onto $G_\C$ and a tangent vector $v \in T_p W$ satisfying
+\[
+(H, 1) \subseteq Y_p, \qquad \omega_p(v) \in \Lie(H), \qquad df_p(v) \neq 0
+\]
+is constructible over $E_0$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Shrink $W$ over $E_0$ so that $W$ admits \'etale coordinates $\xi = (\xi_1, \dots, \xi_{d_W})$ over $E_0$ ($d_W := \dim W$), the rank $r_\omega = \rank(\omega_p) = \dim A_p$ is constant on $W$, and a single $r_\omega \times r_\omega$ minor of $\omega$ (extending the chosen $\Lie(M_{\amb})$ output coordinates to linear functionals on $T_1 \mathcal{M}_\C$ over $\Q$ so the minor applies directly to the ambient image graph in $\mathcal{M}_\C$) is a unit in $E_0[W]$.
+
+For every $p \in W(\C)$, the normalized discrepancy $\Phi_p(w) = \Phi(p)^{-1}\Phi(w)$ is the unique local analytic solution on $(W, p)$ of the left-invariant differential system
+\[
+d_w \Phi_p = \Phi_p \cdot \omega(w), \qquad \Phi_p(p) = 1.
+\]
+Since $\omega$ is a regular algebraic $\Lie(M_{\amb})$-valued $1$-form over $E_0$ on $W$ and differentiation in the \'etale coordinates $\xi$ preserves $E_0[W]$, recursive differentiation at $w = p$ expresses every Taylor coefficient of $\Phi_p$ in $\xi - \xi(p)$ as an element of $E_0[W]$. Restricting to the $r_\omega$-dimensional slice varying the chosen source coordinates and performing recursive formal power-series inversion (dividing solely by the fixed invertible minor in $E_0[W]$) produces graph equations $G_1(u) = \dots = G_\nu(u) = 0$ cutting out $Y_p$ in $(\mathcal{M}_\C, 1)$ whose Taylor coefficients at $u = 1$ lie in $E_0[W]$.
+
+Fix a $\Q$-basis $X_1, \dots, X_{d_G}$ of $\Lie(G)$ and the local analytic parametrization $\alpha(s) := \exp(\sum_{i=1}^{d_G} s_i X_i)$ mapping $(\C^{d_G}, 0) \xrightarrow{\sim} (G_\C, I_{V_0})$; every Taylor coefficient of $\alpha(s)$ and $\mu(\alpha(s))$ is rational. Because $G_\C$ is connected in characteristic zero, a subspace $U_{\ab} \subseteq V_\C$ is $G_\C$-invariant if and only if it is $\Lie(G)$-invariant. By Lemma~\ref{lem:levi}(1), for each discrete pair $(u_{\ab}, u_{\tor}) \in \{0, \dots, d_V\} \times \{0, \dots, r\}$, every connected subgroup $H \subseteq M_{\amb,\C}$ projecting onto $G_\C$ with $(\dim U_{\ab}, \dim U_{\tor}) = (u_{\ab}, u_{\tor})$ is specified by an ordered basis $(v_1, \dots, v_{u_{\ab}})$ of $U_{\ab}$ (subject to the polynomial full-rank open condition and the polynomial $\Lie(G)$-invariance conditions $X_i v_\beta \in \operatorname{span}(v_1, \dots, v_{u_{\ab}})$), an ordered basis $(w_1, \dots, w_{u_{\tor}})$ of $U_{\tor}$, and a shift $r_0 = (r_{\ab}, r_{\tor}) \in V_\C \oplus \C^r$. The germ $(H, 1)$ is smoothly parametrized on $(\C^{d_G} \times \C^{u_{\ab}} \times \C^{u_{\tor}}, 0)$ by
+\[
+\gamma_H(s, t_{\ab}, t_{\tor}) := \Bigl(\alpha(s),\; \mu(\alpha(s)),\; (\alpha(s)_V - I_V)r_{\ab} + \sum_{\beta=1}^{u_{\ab}} t_{\ab,\beta} v_\beta,\; (\mu(\alpha(s)) - 1)r_{\tor} + \sum_{\iota=1}^{u_{\tor}} t_{\tor,\iota} w_\iota\Bigr).
+\]
+Substituting $u = \gamma_H(s, t_{\ab}, t_{\tor})$ into $G_1, \dots, G_\nu$ yields formal power series in $h = d_G + u_{\ab} + u_{\tor}$ variables whose coefficients are polynomials in $(v_\beta, w_\iota, r_0)$ over the Noetherian ring $E_0[W]$. By Hilbert's basis theorem, the ascending chain of ideals generated by all Taylor coefficients through order $M$ stabilizes at a finite index $C$, chosen uniformly over the finitely many pairs $(u_{\ab}, u_{\tor})$.
+
+Thus $(H, 1) \subseteq Y_p$ holds if and only if all coefficients through order $C$ vanish. Differentiating $\gamma_H$ at $0$ shows that for $v \in T_p W$ with $\omega_p(v) = (\dot{a}, d\mu(\dot{a}), \dot{b}_{\ab}, \dot{b}_{\tor})$, membership $\omega_p(v) \in \Lie(H)$ is equivalent to $\dot{b}_{\ab} - \dot{a}_V r_{\ab} \in \operatorname{span}(v_1, \dots, v_{u_{\ab}})$ and $\dot{b}_{\tor} - d\mu(\dot{a}) r_{\tor} \in \operatorname{span}(w_1, \dots, w_{u_{\tor}})$---polynomial conditions (vanishing of $(u_{\ab}+1)$- and $(u_{\tor}+1)$-minors) in $(v_\beta, w_\iota, r_0, v)$ over $E_0[W]$. Adjoining these equations, the parameter conditions for $(v_\beta, w_\iota, r_0)$, and the open condition $df_p(v) \neq 0$, projecting onto $W$ proves constructibility of $\mathcal{C}$ over $E_0$ by Chevalley's theorem.
+
+Finally, pass to the $\mathfrak{m}$-adic completion $\widehat{\mathcal{O}}$ of $\mathcal{O}$, which leaves every finite jet quotient $\mathcal{O}/(J_H + J_{Y_p} + \mathfrak{m}^j) \cong \widehat{\mathcal{O}}/(\widehat{J}_H + \widehat{J}_{Y_p} + \widehat{\mathfrak{m}}^j)$ unchanged. Since $\gamma_H^*(a - I_{V_0}) = \sum_{i=1}^{d_G} s_i X_i + O(s^2)$ spans $(s)$ in $\C[[s, t_{\ab}, t_{\tor}]] \cong \widehat{\mathcal{O}}/\widehat{J}_H$, subtracting $(\alpha(s)_V - I_V)r_{\ab} \in (s)$ and $(\mu(\alpha(s)) - 1)r_{\tor} \in (s)$ shows that $\gamma_H^*(\widehat{\mathfrak{m}}) = (s, t_{\ab}, t_{\tor})$ uniformly regardless of $r_0$, giving $\mathcal{O}/(J_H + \mathfrak{m}^j) \cong \C[[s, t_{\ab}, t_{\tor}]]/(s, t_{\ab}, t_{\tor})^j$. If $(H, 1) \not\subseteq Y_p$, some series $G_i \circ \gamma_H$ is nonzero and hence has leading order $u$ with $1 \le u \le C$. Multiplication by this series modulo degree $j$ is injective on polynomials of degree $< j - u$ by additivity of order, so
+\[
+\dim_\C \mathcal{O}/(J_H + J_{Y_p} + \mathfrak{m}^j) \;\le\; \binom{j + h - 1}{h} - \binom{\max(j - u, 0) + h - 1}{h} \;\le\; C \binom{j + h - 2}{h - 1} \;\le\; C_1\, j^{h - 1},
+\]
+with $C_1$ independent of $p$, $H$, and $j$ since $d_G \le h \le d_G + d_V + r$.
+\end{proof}
+
+\begin{lemma}[Algebraic transverse jet filtration $F^\bullet$ and identification on $Q_d(H)$]\label{lem:jet-flag}
+Fix integers $d \ge d_0(G)$ and $n \ge 1$. Let $\mathcal{T}$ be the finite set of monomials of degree $< n$ in the \'etale coordinates $\xi$ of Lemma~\ref{lem:contact} (including $1$), and form the fixed compatibly presented system $U := A_d \oplus A_d^{\mathcal{T}}$ on $W$ with its direct-sum saturated lattice. Write de Rham vectors of $U$ in the algebraic candidate frame $\rho(\sigma)$ (applying $\rho(\sigma)^{-1}$ to standard de Rham coordinates), and define the regular algebraic row
+\[
+\tau_w\bigl(P, (P_T)_{T \in \mathcal{T}}\bigr) := P(1) + \sum_{T \in \mathcal{T}} T(w)\, P_T(1).
+\]
+For $1 \le j \le n$, let $F^j(p) \subseteq U_{\dR, p}$ consist of vectors whose local horizontal extension (expressed in the $\sigma$-frame at $w$) paired with $\tau_w$ vanishes to order at least $j$ at $w = p$ (setting $F^j = U_{\dR}$ for $j \le 0$ and $F^j = 0$ for $j > n$).
+\begin{enumerate}
+\item $F^\bullet$ is an algebraic subbundle filtration over $E_0$ on $W$ satisfying Griffiths transversality $\nabla(F^j) \subseteq F^{j-1} \otimes \Omega^1_W$. In the $\sigma$-frame, $(P, (P_T)) \in F^j(p)$ holds if and only if
+\begin{equation}\label{eq:jet-cond}
+P \circ \Phi_p + \sum_{T \in \mathcal{T}} T \cdot (P_T \circ \Phi_p) \;\in\; \mathfrak{m}_p^j.
+\end{equation}
+\item For any connected algebraic $\Q$-subgroup $H \subseteq M_{\amb}$ projecting onto $G$, set $I_d := I_d(H)$, $Q_d := Q_d(H)$, and form the chain
+\[
+B_0 := I_d \oplus I_d^{\mathcal{T}} \;\subseteq\; B_1 := A_d \oplus I_d^{\mathcal{T}} \;\subseteq\; U, \qquad B_1 / B_0 = Q_d.
+\]
+Intersecting $F^j(p)$ in the $\sigma$-frame ($F_{\std}^j(p) := \rho(\sigma(p))^{-1}F^j(p)$) with $B_{1,\C}$ and projecting to $Q_{d,\C}$ yields the induced filtration $(F'_p)^j$, which satisfies
+\[
+(F'_p)^j = \ker\Bigl(Q_{d,\C} \longrightarrow \mathcal{O} / (J_H + J_{Y_p} + \mathfrak{m}^j)\Bigr) \qquad (1 \le j \le n).
+\]
+In particular, $(F'_p)^1 = \ker(e_0)$ on $Q_{d,\C}$. Moreover, whenever $\Phi(p) \in H_\C$ (in particular for every $p \in S_k$ by Proposition~\ref{prop:sheet-incl}), left translation $\rho(\Phi(p))$ stabilizes $B_0 \subset B_1$, so the Betti-frame flag $\rho(c(p))^{-1}F^\bullet(p) = \rho(\Phi(p)) F_{\std}^\bullet(p)$ and the $\sigma$-frame flag $F_{\std}^\bullet(p)$ induce isomorphic filtrations on $Q_{d,\C}$ with identical step dimensions.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) A horizontal section of $A_d$ with $\sigma$-frame coordinate $P$ at $p$ has Betti coordinate $\rho(c(p)^{-1}\sigma(p))P = \rho(\Phi(p))P$, hence $\sigma$-frame coordinate $\rho(\sigma(w)^{-1}c(w)\Phi(p))P = \rho(\Phi(w)^{-1}\Phi(p))P$ at $w$. Because $(\rho(g)P)(1) = P(g^{-1})$, evaluating at $1$ yields $P(\Phi(p)^{-1}\Phi(w)) = P(\Phi_p(w))$, giving~\eqref{eq:jet-cond}. The defining rows of $F^j$ are the dual covariant derivatives of $\tau_w$ through order $j - 1$, which are regular algebraic over $E_0$ since the Gauss--Manin connection on $A_d$ and the frame $\sigma$ are algebraic over $E_0$. Setting $P = 0$ and letting the constant polynomials $P_T$ vary surjects onto the truncated jet ring $\mathcal{O}_{W,p}^{\mathrm{an}}/\mathfrak{m}_p^j \cong \mathcal{O}_{W,p}/\mathfrak{m}_p^j$ (since shifting $\xi \mapsto \xi - \xi(p)$ preserves polynomials of degree $< n$), so each $F^j$ is an algebraic subbundle, and differentiating the pairing gives $\nabla(F^j) \subseteq F^{j-1} \otimes \Omega^1_W$ (cf.~\cite[\S5.1]{OAI-Sch26}).
+
+(2) Because $d \ge d_0(G)$ and $H$ is defined over $\Q$, Lemma~\ref{lem:levi}(3) ensures that $I_{d,\C} = I_d \otimes_\Q \C$ generates $J_H$ in $\mathcal{O}$. If $P \in A_{d,\C}$ maps to zero in $\mathcal{O}/(J_H + J_{Y_p} + \mathfrak{m}^j)$, write $P = \sum_a h_a q_a + g + r$ with $q_a \in I_{d,\C}$, $h_a \in \mathcal{O}$, $g \in J_{Y_p}$, and $r \in \mathfrak{m}^j$. Composing with $\Phi_p$ kills $g$ and maps $r$ into $\mathfrak{m}_p^j$. Expanding each $h_a \circ \Phi_p \bmod \mathfrak{m}_p^j$ ($j \le n$) in the monomial basis $\mathcal{T}$ and collecting coefficients of each $T \in \mathcal{T}$ gives $-P_T \in I_{d,\C}$ satisfying~\eqref{eq:jet-cond}, placing the image of $P$ in $(F'_p)^j$. Conversely, if $(P, (P_T)) \in F^j(p) \cap B_{1,\C}$, pulling~\eqref{eq:jet-cond} back along a local analytic section of the submersion $(W, p) \twoheadrightarrow Y_p$ sending $1 \mapsto p$ and extending the scalar multipliers from the smooth germ $Y_p$ to $\mathcal{O}$ shows $P \in J_H + J_{Y_p} + \mathfrak{m}^j$ since each $P_T \in I_{d,\C} \subset J_H$. At $j = 1$, $\mathcal{O}/(J_H + J_{Y_p} + \mathfrak{m}) = \C$ via evaluation at $1$, giving $(F'_p)^1 = \ker(e_0)$. Finally, when $\Phi(p) \in H_\C$, left-$H_\C$-invariance of $I_{d,\C}$ implies that $\rho(\Phi(p))$ maps $B_{0,\C}$ and $B_{1,\C}$ onto themselves and therefore induces an automorphism of $Q_{d,\C}$ intertwining the filtrations induced by $F_{\std}^\bullet(p)$ and $\rho(c(p))^{-1}F^\bullet(p) = \rho(\Phi(p))F_{\std}^\bullet(p)$.
+\end{proof}
+
+\subsection{Uniform mean jet-order bound and proof of Theorem~\texorpdfstring{\ref{thm:transfer}}{1.1}}\label{subsec:proof-transfer}
+
+We verify every hypothesis of~\cite[Proposition~7.1]{OAI-Mon26} in strict quantifier order: fixed exponents first, then fixed $(d, n)$, then one fixed spreading over $W$, and only afterward $k \to \infty$.
+
+\begin{proposition}[Uniform mean jet-order bound on the fine sheets]\label{prop:mean-order}
+In either Setting~I or Setting~II, first shrink $W$ once over $E_0$ (preserving $x$) as in Section~\ref{subsec:ambient} and Lemma~\ref{lem:contact} (including the fixed finite atlas and connectedness data of Section~\ref{sec:uve}). For this fixed triple $(W, x, f)$, let $0 < \gamma, \alpha_0 < 1$ be the exponents supplied by~\cite[Proposition~2.1, \S\S4.1--4.2]{OAI-Mon26}, and fix once and for all
+\[
+\alpha_0 < \alpha < 1, \qquad \max\Bigl\{\gamma,\; \tfrac{7}{10},\; \tfrac{1+\alpha}{2}\Bigr\} < \beta_- < \beta_+ < 1,
+\]
+yielding the rank-independent active-length lower bound $\eta_0 = \eta_0(\beta_+) \in (0, 1)$ of~\cite[Theorem~5.2]{OAI-Mon26}. Then fix integers $d \ge d_0(G)$ and $n \ge 1$, and pass to one common fixed spreading of $W$ over $E_0$ supporting $A_1$, $A_d$, $(U, F^\bullet)$ of Lemma~\ref{lem:jet-flag}, and the Hodge comparisons of~\cite[Theorem~5.5]{OAI-Mon26} for these systems. At each scale $k \to \infty$, let $H_k \subseteq M_{\amb}$ be the connected rational monodromy group of Section~\ref{subsec:monodromy-tests}, and set $q := q(H_k, d) = \dim Q_d(H_k)$ and $h(F'_p) := \sum_{j=1}^n \dim_\C (F'_p)^j$. Then for all sufficiently large $k$ and every $p \in S_k$,
+\begin{equation}\label{eq:mean-order}
+\frac{h(F'_p)}{q} \;\le\; \frac{3 - \eta_0}{\eta_0}\, d.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Write $H := H_k$, $S := S_k$, and $\Gamma := \Gamma_k$. We verify hypotheses~(1)--(3) and the packet condition of~\cite[Proposition~7.1]{OAI-Mon26} for the fixed system $(U, F^\bullet)$, the varying chain $B_0 \subset B_1 \subset U$ of Lemma~\ref{lem:jet-flag} with quotient $Q = Q_d(H)$ of rank $q > 0$ (as $1 \notin I_d(H)$), and the evaluation row $e_0$.
+
+\medskip\noindent\textbf{Step 1 (Low-height $\Gamma$-stable sub-MHS chain and saturated lattices).}
+The group $\Gamma$ is computed on the common fixed spreading $Z_k/E_k$ (never replaced by a subgroup of a varying marking cover), with Zariski closure $H_{\Q_2}$ projecting onto $G_{\Q_2}$. Because $(e_0 \rho(g))(p) = p(g^{-1})$, a polynomial in $A_d \otimes \Q_2$ is annihilated by $\langle \Gamma e_0 \rangle_{\Q_2}$ if and only if it vanishes on $\Gamma^{-1}$, hence on $H_{\Q_2}$ by Zariski density; thus $\langle \Gamma e_0 \rangle_{\Q_2} = Q_d(H)^\vee \otimes \Q_2$. Applying~\cite[Theorem~6.1]{OAI-Mon26} to $A_d^\vee$ (Proposition~\ref{prop:Ad}(2)) with the fixed integral vector $e_0$ produces, for all large $k$, a low-height rational basis of $Q_d(H)^\vee$ and the subpower index bound
+\[
+\bigl[(Q_d(H)^\vee \otimes \Q_2) \cap (\Lambda_{A_d}^\vee \otimes \Z_2) : \langle \Gamma e_0 \rangle_{\Z_2}\bigr] \;\le\; k^{o(1)}.
+\]
+By Cramer's rule in fixed dimension $\dim A_d$, the annihilator $I_d(H) = \ker(Q_d(H)^\vee) \subset A_d$ has a low-height rational basis, and hence so does the chain $B_0 = I_d \oplus I_d^{\mathcal{T}} \subset B_1 = A_d \oplus I_d^{\mathcal{T}} \subset U$. Left-$H$-invariance of $I_d(H)$ makes the chain $\Gamma$-stable. By Section~\ref{subsec:monodromy-tests}, every fiber $s \in S$ satisfies $\MT(M_s) \subseteq H$, so $I_d(H)$ is $\MT(M_s)$-invariant and hence a sub-MHS throughout $S$ by Tannakian duality. By Proposition~\ref{prop:Ad}(3), all absolute weights and Hodge indices on $Q_d(H)$ are bounded by $a^* := 2d$. Low-height weight-adapted integral bases on $B_0$, $B_1$, and the saturated quotient lattice $L_Q$ with low-height integral lifts exist by fixed-rank integral elimination (\cite[\S4.1 p.~20, \S5.2b p.~30]{OAI-Mon26}, \cite[\S6.2 p.~18]{OAI-Sch26}), with $L_Q^\vee \otimes \Z_2 = (Q_d(H)^\vee \otimes \Q_2) \cap (\Lambda_{A_d}^\vee \otimes \Z_2)$ saturated. This verifies~\cite[Proposition~7.1(1)]{OAI-Mon26}.
+
+\medskip\noindent\textbf{Step 2 (Dormant Hodge frame and $\exp(O(k^\gamma))$-tempered active frame on all of $U$).}
+For the dormant Hodge flag on $U$, the mixed Hodge structures in the fixed Betti marking converge on $S$ to that at $x$ with constant weight filtration and graded Hodge numbers. By~\cite[\S5.2b, p.~31]{OAI-Mon26}, Deligne's functorial splitting $I^{p,q}$ varies continuously near $x$ and respects the varying sub-MHS chain $B_0 \subset B_1$, providing (after the upstream weight rescaling of~\cite[\S5.2b]{OAI-Mon26}) a uniformly conditioned tempered dormant frame without any Hodge--Tate assumption.
+
+For the active jet flag, replace the Betti pullback $\rho(c)^{-1}F^\bullet = \rho(\Phi)F_{\std}^\bullet$ on \emph{all of $U$} \emph{before} intersecting with $B_0 \subset B_1$ by $F_{\std}^\bullet := \rho(\sigma)^{-1}F^\bullet$. Since $\Phi(x) = 1$ and $\sup_{p \in S}\|p - x\| = o(e^{-Ck})$ for every fixed $C > 0$, this perturbs the active flag by $\exp(-\omega(k))$, meeting~\cite[Proposition~7.1(2), Theorem~5.2(2)]{OAI-Mon26}. Extend $B_0 \subset B_1$ to $0 = B_{-1} \subseteq B_0 \subseteq B_1 \subseteq B_2 = U$. After replacement, the defining equations of $F_{\std}^j(p)$ are regular algebraic over $E_0$ on $W$ (fixed degree and height), while each $B_\epsilon$ ($\epsilon \in \{0, 1, 2\}$) has a low-height rational basis. Clearing fixed denominators, every minor testing the ranks of $F_{\std}^j(p) \cap B_\epsilon$ ($\epsilon \in \{0, 1, 2\}$, $0 \le j \le n$) is a low-bit-size polynomial in the affine coordinates of $W$ over $E_0$. By~\cite[Lemma~4.1]{OAI-Mon26}, on the connected sheet $S$ every such minor either vanishes identically or has modulus $\ge \exp(-k^\gamma)$ everywhere on $S$. Therefore:
+\begin{itemize}
+\item every intersection dimension $\dim_\C(F_{\std}^j(p) \cap B_\epsilon)$ is \emph{constant} throughout $S$; and
+\item choosing nonzero pivot minors $\Delta_{j,\epsilon}$ at a single point $p_0 \in S$ (so $|\Delta_{j,\epsilon}(p)| \ge \exp(-k^\gamma)$ everywhere on $S$ by~\cite[Lemma~4.1]{OAI-Mon26}) and extending a basis of $(F_{\std}^{j+1} \cap B_\epsilon) + (F_{\std}^j \cap B_{\epsilon - 1})$ to $F_{\std}^j \cap B_\epsilon$ across $\epsilon \in \{0, 1, 2\}$ and $0 \le j \le n$ (retaining only added columns, as in~\cite[\S6.2]{OAI-Sch26}) yields a frame $P_{\frameop}(p)$ on all of $U$ simultaneously adapted to $F_{\std}^\bullet$ and $B_0 \subset B_1 \subset U$.
+\end{itemize}
+Each column of $P_{\frameop}(p)$ is a bounded-degree, subpower-height polynomial vector divided by its nonzero pivot minor $\Delta_{j,\epsilon}(p)$ ($|\Delta_{j,\epsilon}(p)| \ge \exp(-k^\gamma)$ on $S$). Clearing each column's pivot denominator yields a nonsingular polynomial matrix $\widetilde{P}_{\frameop}(p)$ of fixed size $R_U \times R_U$ ($R_U := \rank U$) whose determinant is a nonzero low-bit-size polynomial in $E_0[W]$; applying~\cite[Lemma~4.1]{OAI-Mon26} again gives $|\det \widetilde{P}_{\frameop}(p)| \ge \exp(-k^\gamma)$ everywhere on $S$. By Cramer's rule, both $P_{\frameop}(p)$ and $P_{\frameop}(p)^{-1}$ have norm bounded by $\exp(O(k^\gamma))$ throughout $S$. Since $\gamma < \beta_-$, the frame is $t$-tempered. Because $\Phi(p) \in H_\C$ throughout $S$ (Proposition~\ref{prop:sheet-incl}), Lemma~\ref{lem:jet-flag}(2) ensures that $F_{\std}^\bullet(p)$ and the Betti-frame flag $\rho(c(p))^{-1}F^\bullet(p)$ induce isomorphic filtrations on $Q_d(H)$ with the exact step dimensions of $F'_p$ (constant on $S$), verifying~\cite[Proposition~7.1(2)]{OAI-Mon26}.
+
+\medskip\noindent\textbf{Step 3 (Row translates, one-point packets, and uniformity across $S$).}
+The row $e_0$ is integral on the monomial lattice, has low height in the weight-adapted basis of $L_Q$, and kills $(F'_p)^1$ at every $p \in S$ by Lemma~\ref{lem:jet-flag}(2). Choosing $q$ translates $e_i = e_0 \rho(g_i)$ ($g_i \in \Gamma$, $1 \le i \le q$) that form a basis of $\Lambda_{\mathrm{orb}}/2\Lambda_{\mathrm{orb}}$, where $\Lambda_{\mathrm{orb}} := \langle \Gamma e_0 \rangle_{\Z_2} \subseteq L_Q^\vee \otimes \Z_2$, generates $\Lambda_{\mathrm{orb}}$ by Nakayama's lemma, with index $[L_Q^\vee \otimes \Z_2 : \Lambda_{\mathrm{orb}}] = 2^{r_k} \le k^{o(1)}$ by Step~1. Fix $\varepsilon > 0$ with $\varepsilon R_U^2 < \alpha - \alpha_0$ and put $m_k := \lfloor \varepsilon \log_2 k \rfloor$. The $\Gamma$-orbit of a marked lattice basis of $U$ modulo $2^{m_k}$ has degree $D \le 2^{m_k R_U^2} \le k^{\varepsilon R_U^2}$. By~\cite[Lemma~4.2, \S4.2]{OAI-Mon26}, one closed point on the connected finite \'etale mod-$2^{m_k}$ marking cover yields conjugate packets $0, 1, \dots, q$ on $S$ whose connecting elements $\tilde{g}_i \in \Gamma$ satisfy $\tilde{g}_i \equiv g_i \pmod{2^{m_k}}$ on the integral lattice of $U$, with height $h_{\mathrm{pkt}}$ and least packet mass $\delta$ satisfying
+\[
+(1 + h_{\mathrm{pkt}} + \log k)/\delta \;\le\; D k^{\alpha_0} \;\le\; k^{\alpha_0 + \varepsilon R_U^2} \;\le\; k^\alpha.
+\]
+Because $L_Q$ is a saturated subquotient of the integral lattice of $U$, the congruence $\tilde{g}_i \equiv g_i \pmod{2^{m_k}}$ descends to $L_Q \otimes \Z_2$ and dualizes to $L_Q^\vee \otimes \Z_2$, giving $\tilde{e}_i - e_i \in 2^{m_k}(L_Q^\vee \otimes \Z_2)$ for $\tilde{e}_i := e_0 \rho(\tilde{g}_i) \in \Lambda_{\mathrm{orb}}$. Since $2^{m_k} \ge \frac{1}{2}k^\varepsilon$ whereas $2^{r_k + 1} = 2k^{o(1)}$, for all sufficiently large $k$ we have $m_k \ge r_k + 1$, whence $2^{m_k}(L_Q^\vee \otimes \Z_2) \subseteq 2\Lambda_{\mathrm{orb}}$ and $\tilde{e}_i \equiv e_i \pmod{2\Lambda_{\mathrm{orb}}}$ for every $1 \le i \le q$. By Nakayama's lemma, the realized translates $\tilde{e}_1, \dots, \tilde{e}_q$ generate $\Lambda_{\mathrm{orb}} = \langle \Gamma e_0 \rangle_{\Z_2}$ and therefore retain the exact subpower index bound $[L_Q^\vee \otimes \Z_2 : \langle \tilde{e}_1, \dots, \tilde{e}_q \rangle_{\Z_2}] \le k^{o(1)}$. All hypotheses of~\cite[Proposition~7.1]{OAI-Mon26} hold with $a^* = 2d$, yielding points $b$ in packet $0$ on $S$ such that
+\[
+\limsup_{k \to \infty} \frac{h(F'_b)}{q} \;\le\; \frac{3 - \eta_0}{2\eta_0}(2d) \;=\; \frac{3 - \eta_0}{\eta_0}\, d.
+\]
+Finally, for fixed $(d, n)$ the integers $q \in \{1, \dots, \dim A_d\}$ and $h(F'_p) \in \{0, \dots, n\dim A_d\}$ take only finitely many values, and each tuple $(q, \dim(F'_p)^1, \dots, \dim(F'_p)^n)$ is constant on $S$ by Step~2. If~\eqref{eq:mean-order} failed at some point of $S$ for infinitely many $k$, passing to a subsequence with constant tuple would hold $h(F'_p)/q$ at a fixed constant strictly exceeding $\frac{3-\eta_0}{\eta_0} d$ everywhere on $S$, including at the points $b$, contradicting the limit superior bound.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:transfer}]
+Part~(1) is proved in Section~\ref{subsec:monodromy-tests} and Proposition~\ref{prop:sheet-incl}.
+
+For part~(2), fix the exponents $\gamma, \alpha_0, \alpha, \beta_-, \beta_+$ and $\eta_0 = \eta_0(\beta_+) > 0$ as in Proposition~\ref{prop:mean-order}, and let $c_0 > 0$, $d_0(G)$, and $C_1 > 0$ be the uniform constants of Lemmas~\ref{lem:levi} and~\ref{lem:contact}. Choose a fixed positive integer $L_0 > (3 - \eta_0)/\eta_0$, then fix an integer $d \ge d_0(G)$ large enough that
+\[
+\Bigl(L_0 - \frac{3 - \eta_0}{\eta_0}\Bigr) d \;>\; \max_{d_G \le h \le d_G + d_V + r} \frac{C_1}{c_0}\, L_0^h,
+\]
+and set $n_0 := L_0 d$. Apply Propositions~\ref{prop:sheet-incl} and~\ref{prop:mean-order} to this fixed pair $(d, n_0)$ to obtain, for all sufficiently large $k$, a fine sheet $S_k$ on which both $\Phi_p(S_k, p) \subseteq (H_{k,\C}, 1)$ and $h(F'_p)/q \le \frac{3-\eta_0}{\eta_0} d$ hold for every $p \in S_k$.
+
+We claim that $(H_{k,\C}, 1) \subseteq Y_p$ for every $p \in S_k$. Suppose for contradiction that $(H_{k,\C}, 1) \not\subseteq Y_p$ at some $p \in S_k$. Writing $h := \dim H_k \in [d_G, d_G + d_V + r]$, Lemmas~\ref{lem:contact}(1) and~\ref{lem:jet-flag}(2) bound the codimension of $(F'_p)^j$ in $Q_{d,\C}(H_k)$ by $C_1 j^{h - 1}$ for every $1 \le j \le n_0$. Combining this with the uniform Hilbert bound $q = q(H_k, d) \ge c_0 d^h$ of Lemma~\ref{lem:levi}(2) yields
+\[
+\frac{h(F'_p)}{q}
+\;=\; \frac{1}{q} \sum_{j=1}^{n_0} \dim_\C (F'_p)^j
+\;\ge\; n_0 - \frac{C_1}{q} \sum_{j=1}^{n_0} j^{h - 1}
+\;\ge\; L_0 d - \frac{C_1 (L_0 d)^h}{c_0 d^h}
+\;=\; L_0 d - \frac{C_1}{c_0} L_0^h
+\;>\; \frac{3 - \eta_0}{\eta_0}\, d,
+\]
+contradicting Proposition~\ref{prop:mean-order}. Hence $(H_{k,\C}, 1) \subseteq Y_p$ at every $p \in S_k$.
+
+Because $f$ is one of the polydisk coordinates parametrizing $S_k$ (\cite[\S4.1]{OAI-Mon26}), $f|_{S_k}$ is submersive. At every $p \in S_k$, choose $v_p \in T_p S_k \subseteq T_p W$ with $df_p(v_p) \neq 0$. Differentiating $\Phi_p(S_k, p) \subseteq (H_{k,\C}, 1)$ along $v_p$ gives $\omega_p(v_p) = d(\Phi_p)_p(v_p) \in \Lie(H_{k,\C})$. Thus $S_k \subseteq \mathcal{C}$ for every sufficiently large $k$, where $\mathcal{C} \subseteq W$ is the $E_0$-constructible locus of Lemma~\ref{lem:contact}(2).
+
+As $k \to \infty$, points $p_k \in S_k \subseteq \mathcal{C}$ converge analytically to $x$. Consequently the $E_0$-Zariski closure of $\mathcal{C}$ contains $x$, hence equals all of $W$ by genericity of $x$ over $\Qbar$. Because $\mathcal{C}$ is constructible over $E_0$, it contains a nonempty Zariski-open subset of $W$ defined over $E_0$, and therefore contains the generic point $x$ itself. Since $\Phi(x) = 1$, we have $Y_x = \Phi(W, x)$, yielding the desired connected complex subgroup $H^* \subseteq M_{\amb,\C}$ projecting onto $G_\C$ and tangent vector $v \in T_x W$.
+\end{proof}
+
+\section{Discussion}\label{sec:discussion}
+
+Theorem~\ref{thm:transfer} isolates the complete moving-sheet monodromy transfer mechanism for split $1$-motives in both fixed-abelian (Setting~I) and varying-Legendre (Setting~II) regimes. Two structural features make the transfer uniform across scales $k \to \infty$: the central weight dilation $z_0 = (2I_{V_0}, 4)$ decouples the abelian and toric parts of the unipotent radical and produces the degree-$1$ Levi shear $\psi_{r_0}$, while signed binary doubling inside a fixed finite universal-extension atlas holds all fiber corrections $\kappa_L(P)$ to subpower complexity $(2+N)^C = k^{o(1)}$.
+
+Where does the split $1$-motive architecture stop? Two natural extensions lie immediately beyond the hypotheses of Theorem~\ref{thm:transfer} and motivate central open problems for moving-sheet period-monodromy theory.
+
+First, for general \emph{non-split} $1$-motives $M = [\Z^r \to \mathcal{G}]$ (such as semi-elliptic extensions involving third-kind integrals and the Weierstrass $\sigma$-function~\cite{Ber25}), when both the semi-abelian extension class of $\mathcal{G}$ and the lattice map are nontrivial the unipotent radical can be $2$-step nilpotent rather than abelian. Although Mostow's Levi-conjugacy theorem still conjugates Levi subgroups linearly in ambient matrix coordinates, the explicit split-coordinate description of Lemma~\ref{lem:levi} and the abelian binary-doubling atlas of Lemma~\ref{lem:complexity} no longer apply directly:
+
+\begin{question}[Moving-sheet subgroup transfer for non-split $1$-motives]\label{oq:nonsplit}
+Does an analogue of Theorem~\ref{thm:transfer} hold for general non-split $1$-motives $M = [\Z^r \to \mathcal{G}]$ (in particular, can one construct compatible presentations inside~\cite[\S8.1]{OAI-Mon26}, uniform bounded-degree defining equations for moving subgroups in the chosen realization coordinates, and subpower algebraic complexity bounds for third-kind fiber corrections on moving fine sheets)?
+\end{question}
+
+Second, in Setting~II the pure abelian family is a power $E_\lambda^m$ of a single varying elliptic curve, so its geometric monodromy on every fine sheet where $\lambda$ is nonconstant stays $\SL_2$. For $n \ge 2$ independently varying moduli $\lambda_1, \dots, \lambda_n$ (or higher-dimensional Shimura families), approximating algebraic sheets $Z_k$ can acquire growing-degree isogenies $M : E_{\lambda_i} \to E_{\lambda_j}$ as $k \to \infty$, so the reductive projection $\pr_1(H_k) \subseteq \GL_2^n$ itself varies with $k$. Although the intertwining relation $a_j M = M a_i$ remains linear in the matrix entries $(a_i, a_j)$ regardless of $\det M$ (so the graphs form an algebraic family), both the height of the isogeny data $M$ and the algebraic complexity of the induced de Rham and universal-extension path corrections can grow with the scale $k$:
+
+\begin{question}[Moving-sheet transfer with varying reductive projections]\label{oq:multi-moduli}
+Can Theorem~\ref{thm:transfer} be extended to families of products $E_{\lambda_1} \times \dots \times E_{\lambda_n}$ ($n \ge 2$) when the reductive monodromy projection $\pr_1(H_k) \subseteq \GL_2^n$ varies along growing-height isogeny graphs on $Z_k$ as $k \to \infty$---in particular, controlling the height of the isogeny data and proving subpower algebraic complexity bounds for the induced de Rham and path corrections on moving fine sheets?
+\end{question}
+
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, steered by the author in a continuous critical dialogue, variously with Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author stands behind every result and claim in this paper and assumes full responsibility for its correctness.
+
+\begin{thebibliography}{99}
+
+\bibitem{And92}
+Y.~Andr\'e, \emph{Mumford--Tate groups of mixed Hodge structures and the theorem of the fixed part}, Compositio Math.\ \textbf{82} (1992), no.~1, 1--24.
+
+\bibitem{And04}
+Y.~Andr\'e, \emph{Une introduction aux motifs (motifs purs, motifs mixtes, p\'eriodes)}, Panoramas et Synth\`eses, vol.~17, Soc.\ Math.\ France, Paris, 2004.
+
+\bibitem{Ber02}
+C.~Bertolin, \emph{P\'eriodes de $1$-motifs et transcendance}, J.\ Number Theory \textbf{97} (2002), no.~2, 204--221.
+
+\bibitem{Ber03}
+C.~Bertolin, \emph{Le radical unipotent du groupe de Galois motivique d'un $1$-motif}, Math.\ Ann.\ \textbf{327} (2003), no.~3, 585--607.
+
+\bibitem{Ber25}
+C.~Bertolin, \emph{A conjecture in Schanuel style for $1$-motives}, preprint (2025/2026), \href{https://arxiv.org/abs/2509.08700}{arXiv:2509.08700v3}
+
+\bibitem{BW25}
+C.~Bertolin and M.~Waldschmidt, \emph{Variations on Schanuel's conjecture for elliptic and quasi-elliptic functions I: the split case}, Hardy--Ramanujan J.\ \textbf{48} (2025), part~A, 10--29.
+
+\bibitem{Cle03}
+C.~H.~Clemens, \emph{A Scrapbook of Complex Curve Theory}, 2nd ed., Grad.\ Stud.\ Math., vol.~55, Amer.\ Math.\ Soc., Providence, RI, 2003.
+
+\bibitem{Del71}
+P.~Deligne, \emph{Th\'eorie de Hodge II}, Publ.\ Math.\ Inst.\ Hautes \'Etudes Sci.\ \textbf{40} (1971), 5--57.
+
+\bibitem{Del74}
+P.~Deligne, \emph{Th\'eorie de Hodge III}, Publ.\ Math.\ Inst.\ Hautes \'Etudes Sci.\ \textbf{44} (1974), 5--77.
+
+\bibitem{Del82}
+P.~Deligne, \emph{Hodge cycles on abelian varieties} (notes by J.~S.~Milne), in \emph{Hodge Cycles, Motives, and Shimura Varieties}, Lecture Notes in Math., vol.~900, Springer, Berlin, 1982, 9--100.
+
+\bibitem{FM24}
+T.~J.~Fonseca and N.~Matthes, \emph{A note on the Gauss--Manin connection for abelian schemes}, Rend.\ Semin.\ Mat.\ Univ.\ Padova \textbf{152} (2024), 117--131.
+
+\bibitem{Gao20}
+Z.~Gao, \emph{Mixed Ax--Schanuel for the universal abelian varieties and some applications}, Compositio Math.\ \textbf{156} (2020), no.~11, 2263--2297.
+
+\bibitem{GK24}
+Z.~Gao and B.~Klingler, \emph{The Ax--Schanuel conjecture for variations of mixed Hodge structures}, Math.\ Ann.\ \textbf{388} (2024), no.~4, 3847--3895.
+
+\bibitem{Goe26A}
+D.~Goel, \emph{Nesterenko's (2001) Four-of-Five Conjecture Is True, and in Fact Five of Six with $\pi$}, companion preprint (Dec.\ 2026), \href{https://hexagonmath.org/2612.01582}{hexagon:2612.01582}; \href{https://doi.org/10.5281/zenodo.25142725}{doi:10.5281/zenodo.25142725}
+
+\bibitem{HW22}
+A.~Huber and G.~W\"ustholz, \emph{Transcendence and Linear Relations of $1$-Periods}, Cambridge Tracts in Math., vol.~227, Cambridge Univ.\ Press, Cambridge, 2022.
+
+\bibitem{Jos14}
+P.~Jossen, \emph{On the Mumford--Tate conjecture for $1$-motives}, Invent.\ Math.\ \textbf{195} (2014), no.~2, 393--439.
+
+\bibitem{LLB26}
+C.~D.~Long and A.-A.~Le~Blanc, \emph{A relative Schanuel theorem over fields of periods}, preprint (Dec.\ 2026), \href{https://hexagonmath.org/2612.01535}{hexagon:2612.01535v1}
+
+\bibitem{MM74}
+B.~Mazur and W.~Messing, \emph{Universal Extensions and One Dimensional Crystalline Cohomology}, Lecture Notes in Math., vol.~370, Springer, Berlin, 1974.
+
+\bibitem{OAI-Mon26}
+OpenAI, \emph{Monodromy and algebraic relations among periods}, preprint (Dec.\ 2026), \href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026/paper.pdf}{github.com/openai/math (commit 0a7d702)}
+
+\bibitem{OAI-MT26}
+OpenAI, \emph{The Mumford--Tate conjecture for abelian varieties}, preprint (Dec.\ 2026), \href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/The-Mumford-Tate-conjecture-for-abelian-varieties-December-11-2026/paper.pdf}{github.com/openai/math (commit 0a7d702)}
+
+\bibitem{OAI-Sch26}
+OpenAI, \emph{Schanuel's conjecture}, preprint (Dec.\ 2026), \href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Schanuels-conjecture-December-11-2026/paper.pdf}{github.com/openai/math (commit 0a7d702)}
+
+\bibitem{PT16}
+J.~Pila and J.~Tsimerman, \emph{Ax--Schanuel for the $j$-function}, Duke Math.\ J.\ \textbf{165} (2016), no.~13, 2587--2605.
+
+\bibitem{Zyw22}
+D.~Zywina, \emph{Determining monodromy groups of abelian varieties}, Res.\ Number Theory \textbf{8} (2022), Paper No.~89, 53~pp.
+
+\end{thebibliography}
+
+\end{document}
