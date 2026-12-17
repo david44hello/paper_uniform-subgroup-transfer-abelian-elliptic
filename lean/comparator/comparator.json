@@ -1,0 +1,35 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "UniformSubgroupTransfer.Paper.Statements",
+  "theorem_names": [
+    "UniformSubgroupTransfer.ambient_group_laws_and_embedding",
+    "UniformSubgroupTransfer.discrepancy_block_formula",
+    "UniformSubgroupTransfer.prop_3_3_part1_left_translation_and_eval",
+    "UniformSubgroupTransfer.lemma_3_1_blowup_quotient_homeo_and_weights",
+    "UniformSubgroupTransfer.prop_3_3_part3_4_weights_hodge_and_e0_integrality",
+    "UniformSubgroupTransfer.witness_nonvacuity_settings_and_empty_path",
+    "UniformSubgroupTransfer.lemma_4_1_quotient_compatibility",
+    "UniformSubgroupTransfer.section_4_2_legendre_gamma2_sl2_span",
+    "UniformSubgroupTransfer.section_4_2_connected_closure_and_fiber_mt",
+    "UniformSubgroupTransfer.lemma_4_2_integral_tests_cocycle_recovery",
+    "UniformSubgroupTransfer.lemma_4_3_uve_path_identity",
+    "UniformSubgroupTransfer.lemma_4_4_signed_binary_doubling_complexity",
+    "UniformSubgroupTransfer.prop_4_5_fine_sheet_inclusion",
+    "UniformSubgroupTransfer.lemma_5_1_part1_levi_splitting",
+    "UniformSubgroupTransfer.lemma_5_1_part2_shear_and_hilbert_bound",
+    "UniformSubgroupTransfer.lemma_5_1_part3_local_ideal_pullback",
+    "UniformSubgroupTransfer.lemma_5_2_part1_uniform_contact_bound",
+    "UniformSubgroupTransfer.lemma_5_2_part2_tangent_lie_and_constructibility",
+    "UniformSubgroupTransfer.lemma_5_3_jet_filtration_and_intertwining",
+    "UniformSubgroupTransfer.prop_5_4_step3_exponent_budget_and_constancy_promotion",
+    "UniformSubgroupTransfer.prop_5_4_uniform_mean_jet_order_bound",
+    "UniformSubgroupTransfer.thm_1_1_mean_jet_order_contradiction",
+    "UniformSubgroupTransfer.thm_1_1_uniform_subgroup_transfer"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

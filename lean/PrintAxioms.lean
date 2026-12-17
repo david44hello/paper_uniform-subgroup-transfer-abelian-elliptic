@@ -1,0 +1,80 @@
+/-
+Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
+Uniform Subgroup Transfer for Periods of Abelian Varieties and Elliptic Curves.
+
+Public verification probe: run `lake env lean PrintAxioms.lean` from `lean/` to verify
+the types and standard-foundation purity (each theorem depends only on a subset of
+`[propext, Classical.choice, Quot.sound]`, with no custom axioms and zero `sorryAx`)
+of all 23 public theorems.
+-/
+module
+import UniformSubgroupTransfer.Paper.Statements
+
+#check @UniformSubgroupTransfer.ambient_group_laws_and_embedding
+#print axioms UniformSubgroupTransfer.ambient_group_laws_and_embedding
+
+#check @UniformSubgroupTransfer.discrepancy_block_formula
+#print axioms UniformSubgroupTransfer.discrepancy_block_formula
+
+#check @UniformSubgroupTransfer.prop_3_3_part1_left_translation_and_eval
+#print axioms UniformSubgroupTransfer.prop_3_3_part1_left_translation_and_eval
+
+#check @UniformSubgroupTransfer.lemma_3_1_blowup_quotient_homeo_and_weights
+#print axioms UniformSubgroupTransfer.lemma_3_1_blowup_quotient_homeo_and_weights
+
+#check @UniformSubgroupTransfer.prop_3_3_part3_4_weights_hodge_and_e0_integrality
+#print axioms UniformSubgroupTransfer.prop_3_3_part3_4_weights_hodge_and_e0_integrality
+
+#check @UniformSubgroupTransfer.witness_nonvacuity_settings_and_empty_path
+#print axioms UniformSubgroupTransfer.witness_nonvacuity_settings_and_empty_path
+
+#check @UniformSubgroupTransfer.lemma_4_1_quotient_compatibility
+#print axioms UniformSubgroupTransfer.lemma_4_1_quotient_compatibility
+
+#check @UniformSubgroupTransfer.section_4_2_legendre_gamma2_sl2_span
+#print axioms UniformSubgroupTransfer.section_4_2_legendre_gamma2_sl2_span
+
+#check @UniformSubgroupTransfer.section_4_2_connected_closure_and_fiber_mt
+#print axioms UniformSubgroupTransfer.section_4_2_connected_closure_and_fiber_mt
+
+#check @UniformSubgroupTransfer.lemma_4_2_integral_tests_cocycle_recovery
+#print axioms UniformSubgroupTransfer.lemma_4_2_integral_tests_cocycle_recovery
+
+#check @UniformSubgroupTransfer.lemma_4_3_uve_path_identity
+#print axioms UniformSubgroupTransfer.lemma_4_3_uve_path_identity
+
+#check @UniformSubgroupTransfer.lemma_4_4_signed_binary_doubling_complexity
+#print axioms UniformSubgroupTransfer.lemma_4_4_signed_binary_doubling_complexity
+
+#check @UniformSubgroupTransfer.prop_4_5_fine_sheet_inclusion
+#print axioms UniformSubgroupTransfer.prop_4_5_fine_sheet_inclusion
+
+#check @UniformSubgroupTransfer.lemma_5_1_part1_levi_splitting
+#print axioms UniformSubgroupTransfer.lemma_5_1_part1_levi_splitting
+
+#check @UniformSubgroupTransfer.lemma_5_1_part2_shear_and_hilbert_bound
+#print axioms UniformSubgroupTransfer.lemma_5_1_part2_shear_and_hilbert_bound
+
+#check @UniformSubgroupTransfer.lemma_5_1_part3_local_ideal_pullback
+#print axioms UniformSubgroupTransfer.lemma_5_1_part3_local_ideal_pullback
+
+#check @UniformSubgroupTransfer.lemma_5_2_part1_uniform_contact_bound
+#print axioms UniformSubgroupTransfer.lemma_5_2_part1_uniform_contact_bound
+
+#check @UniformSubgroupTransfer.lemma_5_2_part2_tangent_lie_and_constructibility
+#print axioms UniformSubgroupTransfer.lemma_5_2_part2_tangent_lie_and_constructibility
+
+#check @UniformSubgroupTransfer.lemma_5_3_jet_filtration_and_intertwining
+#print axioms UniformSubgroupTransfer.lemma_5_3_jet_filtration_and_intertwining
+
+#check @UniformSubgroupTransfer.prop_5_4_step3_exponent_budget_and_constancy_promotion
+#print axioms UniformSubgroupTransfer.prop_5_4_step3_exponent_budget_and_constancy_promotion
+
+#check @UniformSubgroupTransfer.prop_5_4_uniform_mean_jet_order_bound
+#print axioms UniformSubgroupTransfer.prop_5_4_uniform_mean_jet_order_bound
+
+#check @UniformSubgroupTransfer.thm_1_1_mean_jet_order_contradiction
+#print axioms UniformSubgroupTransfer.thm_1_1_mean_jet_order_contradiction
+
+#check @UniformSubgroupTransfer.thm_1_1_uniform_subgroup_transfer
+#print axioms UniformSubgroupTransfer.thm_1_1_uniform_subgroup_transfer
