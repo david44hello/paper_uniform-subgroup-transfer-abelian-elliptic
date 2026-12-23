@@ -1,9 +1,11 @@
 # Uniform Subgroup Transfer for Periods of Abelian Varieties and Elliptic Curves
 
-**Author:** Dave Goel  
-**Version:** v2 (December 17, 2026; first version December 13, 2026)  
-**Zenodo DOI (latest version):** [10.5281/zenodo.25147187](https://doi.org/10.5281/zenodo.25147187)  
-**Hexagon Math:** [hexagonmath.org/2612.01622](https://hexagonmath.org/2612.01622)
+**Author:** Dave Goel (ORCID: [0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))  
+**Version:** v3  
+**Permanent record:** https://mathpreprints.org/ZEAVS.TBOGL  
+**Preprint (Zenodo, v3):** https://doi.org/10.5281/zenodo.25454589  
+**Zenodo (all versions):** https://doi.org/10.5281/zenodo.25147187  
+**Hexagon:** https://hexagonmath.org/2612.01622  
 
 ## Overview
 
@@ -12,18 +14,18 @@ This repository accompanies the preprint:
 > **Uniform Subgroup Transfer for Periods of Abelian Varieties and Elliptic Curves**  
 > Dave Goel
 
-We establish a uniform moving-sheet subgroup-inclusion transfer theorem for split one-motives, valid simultaneously over any fixed polarized abelian variety defined over the algebraic numbers and over the varying Legendre elliptic family. Building on the December 2026 period-monodromy and Mumford–Tate preprints of OpenAI, we overcome three obstructions that separate higher-dimensional abelian and varying-modulus problems from the fixed-group exponential case: we present relative first cohomology of points on higher-dimensional abelian schemes via smooth-divisor blowups, control universal-vector-extension path corrections on moving fine sheets through signed binary doubling in a fixed finite atlas, and prove a degree-one affine-linear Levi shear yielding uniform bounded-degree local ideal generation, uniform order-of-contact bounds, and tempered simultaneous active frames across varying arithmetic monodromy groups. This produces a connected complex algebraic subgroup germ inside the period discrepancy locus at the generic point together with a source tangent vector along which the distinguished coordinate varies and whose logarithmic differential lies in the subgroup Lie algebra. The algebraic and combinatorial core of the proofs is verified in Lean.
-
-## Lean 4 formalization
-
-The folder [`lean/`](lean/) contains a Lean 4 formalization of the algebraic and combinatorial core of the paper's proofs (zero custom axioms; checked with `lake comparator` using `nanoda 0.4.32`). It consists of 23 compared statements covering Sections 3–5 and the abstract core of Theorem 1.1: 19 are proved without external inputs, and the other 4 (the fiberwise Mumford–Tate inclusion of Section 4.2, Propositions 4.5 and 5.4, and the abstract transfer core of Theorem 1.1) are deduced in Lean from explicitly stated hypotheses. Establishing those hypotheses for the concrete abelian and Legendre families remains outside the formalization. See [`lean/README.md`](lean/README.md) and [`lean/WHAT_TO_READ.md`](lean/WHAT_TO_READ.md) for the exact scope and how to verify.
+We establish a uniform moving-sheet subgroup-inclusion transfer theorem for split one-motives, valid simultaneously over any fixed polarized abelian variety defined over the algebraic numbers and over the varying Legendre elliptic family. Building on the December 2026 period-monodromy and Mumford–Tate preprints of OpenAI, we overcome three obstructions that separate higher-dimensional abelian and varying-modulus problems from the fixed-group exponential case: we present relative first cohomology of points on higher-dimensional abelian schemes via smooth-divisor blowups, control universal-vector-extension path corrections on moving fine sheets through signed binary doubling in a fixed finite atlas, and prove a degree-one affine-linear Levi shear yielding uniform bounded-degree local ideal generation, uniform order-of-contact bounds, and tempered simultaneous active frames across varying arithmetic monodromy groups. This produces a connected complex algebraic subgroup germ inside the period discrepancy locus at the generic point together with a source tangent vector along which the distinguished coordinate varies and whose logarithmic differential lies in the subgroup Lie algebra.
 
 ## Contents
 
-- `paper/uniform_subgroup_transfer_abelian_elliptic_v2.pdf` — the preprint, version v2 (26 pages, 3 figures, 1 table).
-- `paper/uniform_subgroup_transfer_abelian_elliptic_v2.tex` — standalone single-file LaTeX source of the PDF above (with all 3 TikZ figures inlined).
-- `lean/` — Lean 4 formalization (Apache License 2.0).
-- Earlier version v1.02: commit [`f2f81a47`](https://github.com/david44hello/paper_uniform-subgroup-transfer-abelian-elliptic/tree/f2f81a47d0263b3d22d7981c53a65506943fadb9).
+- `paper/uniform_subgroup_transfer_abelian_elliptic_v3.pdf` — the preprint, version `v3` (26 pages, 3 figures, 1 table).
+- `paper/uniform_subgroup_transfer_abelian_elliptic_v3.tex` — standalone single-file LaTeX source of the PDF above (with all 3 TikZ figures inlined).
+- `lean/` — Lean 4 formalization companion (pinned at tag [`v2`](https://github.com/david44hello/paper_uniform-subgroup-transfer-abelian-elliptic/tree/v2/lean), Apache License 2.0).
+- Earlier releases: tags [`v1`](https://github.com/david44hello/paper_uniform-subgroup-transfer-abelian-elliptic/tree/v1) and [`v2`](https://github.com/david44hello/paper_uniform-subgroup-transfer-abelian-elliptic/tree/v2).
+
+## Lean 4 Verification
+
+Lean 4 source: https://github.com/david44hello/paper_uniform-subgroup-transfer-abelian-elliptic/tree/v2/lean (checked with `lake comparator` using `nanoda` 0.4.32). 18 of 23 checked statements are proved unconditionally (abstract algebraic, combinatorial, topological, and numerical core steps of Section 3.1, Lemma 3.1, Proposition 3.3 parts 1, 3, and 4, Remark 1.2, Lemmas 4.1, 4.2, and 4.4, Section 4.2 Legendre transvections, Lemmas 5.1–5.3 including Lemma 5.1 part 2 from an abstract base Hilbert bound, Proposition 5.4 Step 3, and Theorem 1.1 mean jet-order contradiction), and 5 (the path-identity core of Lemma 4.3, the fiberwise Mumford–Tate inclusion of Section 4.2, Propositions 4.5 and 5.4, and the abstract transfer core of Theorem 1.1) are proved from the Hodge- and toric-orthogonality premises of Lemma 4.3 for the first statement, OpenAI's identity-component equality (OpenAI, 2026, Mumford-Tate) and 2-adic inclusion hypotheses for Section 4.2, and, for the other three, OpenAI's gap, exponent, and limsup bounds (OpenAI, 2026, Period Monodromy) plus the fine-sheet test-package, spreading, and constructibility hypotheses, passed as theorem inputs (not formalized in Lean, and not custom Lean axioms). Theorem 1.1, Propositions 3.3, 4.5, and 5.4, and Lemmas 3.1, 4.2–4.4, and 5.1–5.3 as full geometric statements for concrete abelian and Legendre families, including blowup comparison, integral-lattice preservation, 2-adic connectedness and descent, low-height test and rational-height constructions, local ideal generation, algebraic jet filtrations and Griffiths transversality, geometric Hilbert–Samuel and contact bounds, sheet constancy, and constructibility are not formalized as stated.
 
 ## License
 
