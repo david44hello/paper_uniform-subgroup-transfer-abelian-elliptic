@@ -9,7 +9,7 @@ Only 32-byte SHA-256 hashes left the author's workstation to obtain these proofs
 - **Proof Package Generated:** `2026-12-23 09:31:49 UTC`
 - **Manifest (`SHA256SUMS.txt`) SHA-256:** `0ad682fcad560ef14999bdb3ba985ee16ce743602026acaa9f29f4bbb136843d`
 - **RFC 3161 Trusted Timestamp (Instant UTC):** **VERIFIED — 2026-12-23 09:31:47 UTC** (signed by DigiCert, serial `0x9E9528A5BD6F708FB09D14365676170F`; verified locally with OpenSSL against system CA root bundle)
-- **OpenTimestamps (Bitcoin Blockchain):** **Pending Bitcoin confirmation — submitted 2026-12-23 09:31 UTC** (4 public Bitcoin calendar(s) committed; Bitcoin block inclusion typically completes in 1–2 hours; not yet Bitcoin-confirmed)
+- **OpenTimestamps (Bitcoin Blockchain):** **Confirmed in Bitcoin block #981302 at 2026-12-23 10:39:51 UTC** (block hash `000000000000000000016e8eae0e17984b11c82a15344daaf7af98ab6ba54f5f`; cryptographically verified merkle root)
 
 ## Certified Files & Exact SHA-256 Fingerprints
 | File | Size (bytes) | SHA-256 |
@@ -21,8 +21,8 @@ Only 32-byte SHA-256 hashes left the author's workstation to obtain these proofs
 ## Cryptographic Proof Files in This Folder
 - **RFC 3161 (`.tsr`):** `SHA256SUMS.txt.tsr` certifies `SHA256SUMS.txt` (SHA-256 `0ad682fcad560ef14999bdb3ba985ee16ce743602026acaa9f29f4bbb136843d`) at **`2026-12-23 09:31:47 UTC`** via DigiCert (`http://timestamp.digicert.com`), status: **VERIFIED**.
 - **RFC 3161 (`.tsr`):** `uniform_subgroup_transfer_abelian_elliptic_v3_frozen.pdf.tsr` certifies `uniform_subgroup_transfer_abelian_elliptic_v3_frozen.pdf` (SHA-256 `152f298626e60da0e76b7216d6c9c8eca78e1adb48128fb0e3a88a2e1fa87cbf`) at **`2026-12-23 09:31:47 UTC`** via DigiCert (`http://timestamp.digicert.com`), status: **VERIFIED**.
-- **OpenTimestamps (`.ots`):** `SHA256SUMS.txt.ots` certifies `SHA256SUMS.txt` (SHA-256 `0ad682fcad560ef14999bdb3ba985ee16ce743602026acaa9f29f4bbb136843d`) — **Pending Bitcoin confirmation — submitted 2026-12-23 09:31 UTC** (calendars: `https://alice.btc.calendar.opentimestamps.org`, `https://bob.btc.calendar.opentimestamps.org`, `https://btc.calendar.catallaxy.com`, `https://finney.calendar.eternitywall.com`).
-- **OpenTimestamps (`.ots`):** `uniform_subgroup_transfer_abelian_elliptic_v3_frozen.pdf.ots` certifies `uniform_subgroup_transfer_abelian_elliptic_v3_frozen.pdf` (SHA-256 `152f298626e60da0e76b7216d6c9c8eca78e1adb48128fb0e3a88a2e1fa87cbf`) — **Pending Bitcoin confirmation — submitted 2026-12-23 09:31 UTC** (calendars: `https://alice.btc.calendar.opentimestamps.org`, `https://bob.btc.calendar.opentimestamps.org`, `https://btc.calendar.catallaxy.com`, `https://finney.calendar.eternitywall.com`).
+- **OpenTimestamps (`.ots`):** `SHA256SUMS.txt.ots` certifies `SHA256SUMS.txt` (SHA-256 `0ad682fcad560ef14999bdb3ba985ee16ce743602026acaa9f29f4bbb136843d`) — **Confirmed in Bitcoin block #981302 at `2026-12-23 10:39:51 UTC`** (block `000000000000000000016e8eae0e17984b11c82a15344daaf7af98ab6ba54f5f`).
+- **OpenTimestamps (`.ots`):** `uniform_subgroup_transfer_abelian_elliptic_v3_frozen.pdf.ots` certifies `uniform_subgroup_transfer_abelian_elliptic_v3_frozen.pdf` (SHA-256 `152f298626e60da0e76b7216d6c9c8eca78e1adb48128fb0e3a88a2e1fa87cbf`) — **Confirmed in Bitcoin block #981302 at `2026-12-23 10:39:51 UTC`** (block `000000000000000000016e8eae0e17984b11c82a15344daaf7af98ab6ba54f5f`).
 
 ## Public Links & Third-Party Web Archives
 - **Zenodo:** https://doi.org/10.5281/zenodo.25454589
